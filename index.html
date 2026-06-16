@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderpath Travel - Odoo Recruitment ERP Complete</title>
+    <!-- Font Awesome Icons & Chart.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Palette Odoo & Wanderpath Color System (image_59111a.png & image_58b2c6.png) */
+            --bg-sidebar: #FCEBEA;        
+            --sidebar-active: #926362;    
+            --btn-create: #B57A79;        
+            --teal-odoo: #14B8A6;
+            --palette-pink: #FDD7D7;      
+            --palette-purple: #E5DCED;    
+            --palette-blue: #E1EEFF;      
+            
+            --odoo-gray-bg: #F8FAFC;
+            --odoo-border: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--odoo-gray-bg);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR SYSTEM --- */
+        aside {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--odoo-border);
+            flex-shrink: 0;
+        }
+
+        .brand-container {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(146, 99, 98, 0.1);
+        }
+
+        .brand-logo-img {
+            width: 100%;
+            max-width: 160px;
+            height: auto;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 15px 0;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #5A5A5A;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .sidebar-menu li.active a {
+            background-color: var(--sidebar-active);
+            color: #FFFFFF;
+            border-radius: 0 25px 25px 0;
+            margin-right: 15px;
+        }
+
+        .sidebar-menu li a:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.4);
+            color: var(--sidebar-active);
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            border-top: 1px solid rgba(146, 99, 98, 0.1);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: var(--palette-pink);
+            color: var(--sidebar-active);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* --- MAIN APP WORKSPACE --- */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: #FFFFFF;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--odoo-border);
+        }
+
+        .search-bar {
+            position: relative;
+            width: 350px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 8px 12px 8px 36px;
+            border: 1px solid var(--odoo-border);
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            background-color: #F8FAFC;
+        }
+
+        .content-view {
+            display: none;
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .content-view.view-active {
+            display: block;
+        }
+
+        .view-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .o-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--odoo-border);
+            background: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .o-btn-primary {
+            background-color: var(--teal-odoo);
+            color: white;
+            border: none;
+        }
+
+        /* --- DASHBOARD WIDGETS --- */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .m-card {
+            border-radius: 10px;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid var(--odoo-border);
+            position: relative;
+        }
+
+        .m-card.pink-v { background-color: var(--palette-pink); }
+        .m-card.purple-v { background-color: var(--palette-purple); }
+        .m-card.blue-v { background-color: var(--palette-blue); }
+
+        .m-title { font-size: 12px; font-weight: 600; color: #4A5568; }
+        .m-val { font-size: 24px; font-weight: 700; margin: 5px 0; }
+        .m-sub { font-size: 11px; color: #926362; font-weight: 600; }
+        .m-card i { position: absolute; right: 12px; top: 12px; color: rgba(0,0,0,0.15); font-size: 16px; }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .o-panel {
+            background: white;
+            border: 1px solid var(--odoo-border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        /* --- RECENT ACTIVITIES (image_58a746.png) --- */
+        .activity-box {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .act-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .act-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .act-details p { font-size: 13px; font-weight: 600; color: #1E293B; }
+        .act-details span { font-size: 11px; color: var(--text-muted); }
+
+        /* --- UPCOMING INTERVIEWS (image_58a47a.png) --- */
+        .interview-table-panel {
+            background: white;
+            border: 1px solid var(--odoo-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* --- TABLES & BADGES --- */
+        .o-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--odoo-border);
+        }
+
+        .o-table th, .o-table td {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 13px;
+            border-bottom: 1px solid var(--odoo-border);
+        }
+
+        .o-table th { background-color: #F8FAFC; color: var(--text-muted); font-weight: 600; }
+        .o-table tr:hover { background-color: #F8FAFC; }
+
+        .badge-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .st-scheduled { background: #E6F4EA; color: #137333; }
+        .st-published { background: #E6F4EA; color: #137333; }
+        .st-draft { background: #F1F5F9; color: #475569; }
+
+        .badge-type {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            background: #E0F2FE;
+            color: #0369A1;
+            font-weight: 500;
+        }
+
+        /* --- VACANCY CARD LAYOUT (image_58a3c1.png) --- */
+        .vacancy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .v-card {
+            background: white;
+            border: 1px solid var(--odoo-border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .v-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .v-card-body {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .v-card-body i { width: 20px; color: var(--text-muted); }
+
+        .salary-box {
+            border-top: 1px solid var(--odoo-border);
+            padding-top: 12px;
+            margin-bottom: 15px;
+        }
+
+        .salary-box span { font-size: 11px; color: var(--text-muted); display: block; }
+        .salary-box strong { font-size: 13px; color: #1E293B; }
+
+        .v-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .v-card-actions button {
+            flex: 1;
+            padding: 8px;
+            font-size: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--odoo-border);
+            background: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .v-card-actions .btn-teal {
+            background-color: var(--teal-odoo);
+            color: white;
+            border: none;
+        }
+
+        /* --- 9 STAGES PIPELINE SYSTEM (image_589d17.png) --- */
+        .pipeline-overview-bar {
+            background: white;
+            border: 1px solid var(--odoo-border);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .bar-item { flex: 1; border-right: 1px solid var(--odoo-border); }
+        .bar-item:last-child { border-right: none; }
+        .bar-item h4 { font-size: 18px; font-weight: 700; color: #14B8A6; }
+        .bar-item p { font-size: 11px; color: var(--text-muted); }
+
+        .pipeline-board {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            height: calc(100vh - 280px);
+        }
+
+        .pipe-column {
+            width: 280px;
+            background: #F1F5F9;
+            border-radius: 10px;
+            padding: 12px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pipe-col-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #475569;
+        }
+
+        .pipe-card {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid var(--odoo-border);
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .pipe-card h5 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .pipe-card p { color: var(--text-muted); margin-bottom: 6px; }
+        .pipe-info-row { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+        .pipe-info-row i { width: 14px; }
+
+        /* --- INTERVIEW DETAILS (image_589cbe.png) --- */
+        .int-schedule-card {
+            background: white;
+            border: 1px solid var(--odoo-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .int-main-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .int-grid-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            background: #F8FAFC;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .int-meta-box { display: flex; gap: 10px; align-items: center; }
+        .int-meta-box i { font-size: 16px; color: var(--text-muted); }
+        .int-meta-box span { color: var(--text-muted); display: block; }
+        .int-meta-box strong { color: #1E293B; }
+
+        .int-actions { display: flex; gap: 12px; align-items: center; font-size: 13px; }
+        .int-actions a { color: #0EA5E9; text-decoration: none; font-weight: 600; }
+        
+        /* KPI Badge custom */
+        .o-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+        .b-success { background: #DEF7EC; color: #03543F; }
+        .b-warning { background: #FEF3C7; color: #92400E; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR MAIN NAVIGATION MENU -->
+    <aside>
+        <div>
+            <div class="brand-container">
+                <img src="image_58b2c6.png" alt="Wanderpath Travel Logo" class="brand-logo-img">
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" id="menu-dashboard"><a onclick="switchView('dashboard')"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li id="menu-vacancies"><a onclick="switchView('vacancies')"><i class="fa-solid fa-briefcase"></i> Vacancies</a></li>
+                <li id="menu-pipeline"><a onclick="switchView('pipeline')"><i class="fa-solid fa-code-fork"></i> Pipeline</a></li>
+                <li id="menu-interviews"><a onclick="switchView('interviews')"><i class="fa-solid fa-calendar-days"></i> Interviews</a></li>
+                <li id="menu-candidates"><a onclick="switchView('candidates')"><i class="fa-solid fa-users"></i> Candidates</a></li>
+                <li id="menu-kpis"><a onclick="switchView('kpis')"><i class="fa-solid fa-chart-line"></i> Reports & KPIs</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-user">
+            <div class="avatar">DA</div>
+            <div class="user-info">
+                <h4>Devi Anggraeni</h4>
+                <p>HR Specialist</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENT APP EXECUTION -->
+    <main>
+        <header>
+            <div class="search-bar"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search data rekrutmen Wanderpath..."></div>
+        </header>
+
+        <!-- ================= VIEW 1: DASHBOARD ================= -->
+        <div id="view-dashboard" class="content-view view-active">
+            <div class="view-header">
+                <div><h2>Recruitment Dashboard</h2></div>
+            </div>
+
+            <!-- Top Row Widget Cards -->
+            <div class="metrics-grid">
+                <div class="m-card pink-v">
+                    <div class="m-title">Open Positions</div>
+                    <div class="m-val">6</div>
+                    <div class="m-sub">+ 3 minggu ini</div>
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="m-card pink-v">
+                    <div class="m-title">New Applicants</div>
+                    <div class="m-val">1</div>
+                    <div class="m-sub">+ 2 hari ini</div>
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="m-card pink-v">
+                    <div class="m-title">Interviews This Week</div>
+                    <div class="m-val">4</div>
+                    <div class="m-sub">Target terjadwal</div>
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div class="m-card pink-v">
+                    <div class="m-title">Total Employees</div>
+                    <div class="m-val">50</div>
+                    <div class="m-sub">Tersebar di 5 divisi</div>
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="m-card purple-v">
+                    <div class="m-title">Avg Recruitment Time</div>
+                    <div class="m-val">&le;30</div>
+                    <div class="m-sub">Hari kerja (KPI Capai)</div>
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="m-card blue-v">
+                    <div class="m-title">Training Blueprint</div>
+                    <div class="m-val">7</div>
+                    <div class="m-sub">Modul Pelatihan</div>
+                    <i class="fa-solid fa-book"></i>
+                </div>
+            </div>
+
+            <div class="dashboard-layout">
+                <!-- Trend Line Chart Widget -->
+                <div class="o-panel">
+                    <h3 style="font-size:14px; margin-bottom:15px; font-weight:700;">Recruitment Trend</h3>
+                    <div style="width: 100%; height: 220px;"><canvas id="trendChart"></canvas></div>
+                </div>
+
+                <!-- Recent Activities Box (image_58a746.png) -->
+                <div class="o-panel">
+                    <h3 style="font-size:14px; margin-bottom:15px; font-weight:700;">Recent Activities</h3>
+                    <div class="activity-box">
+                        <div class="act-item">
+                            <div class="act-icon" style="background:#DBEAFE; color:#2563EB;"><i class="fa-solid fa-calendar-days"></i></div>
+                            <div class="act-details">
+                                <p>Interview scheduled with Sarah Johnson for Senior Travel Consultant</p>
+                                <span>Amanda Chen • 2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="act-item">
+                            <div class="act-icon" style="background:#FFEDD5; color:#EA580C;"><i class="fa-solid fa-file-lines"></i></div>
+                            <div class="act-details">
+                                <p>Offer sent to Michael Wong for Digital Marketing Manager position</p>
+                                <span>Steven Park • 5 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="act-item">
+                            <div class="act-icon" style="background:#F1F5F9; color:#475569;"><i class="fa-solid fa-users"></i></div>
+                            <div class="act-details">
+                                <p>David Kim moved to Decision stage</p>
+                                <span>Amanda Chen • 1 day ago</span>
+                            </div>
+                        </div>
+                        <div class="act-item">
+                            <div class="act-icon" style="background:#F1F5F9; color:#475569;"><i class="fa-solid fa-briefcase"></i></div>
+                            <div class="act-details">
+                                <p>New application received from Lisa Anderson</p>
+                                <span>System • 2 days ago</span>
+                            </div>
+                        </div>
+                        <div class="act-item">
+                            <div class="act-icon" style="background:#DCFCE7; color:#16A34A;"><i class="fa-solid fa-user-check"></i></div>
+                            <div class="act-details">
+                                <p>Ahmad Rizki successfully hired as Tour Guide</p>
+                                <span>David Lee • 3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Interviews Table (image_58a47a.png) -->
+            <div class="interview-table-panel">
+                <h3 style="font-size:14px; margin-bottom:15px; font-weight:700;">Upcoming Interviews</h3>
+                <table class="o-table">
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Position</th>
+                            <th>Interviewer</th>
+                            <th>Type</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sarah Johnson</strong></td>
+                            <td>Senior Travel Consultant</td>
+                            <td>Rebecca Tan</td>
+                            <td><span class="badge-type">User Interview</span></td>
+                            <td>12/06/2026<br><span style="font-size:11px; color:var(--text-muted)">10:00 AM</span></td>
+                            <td><span class="badge-status st-scheduled">Scheduled</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aisha Rahman</strong></td>
+                            <td>Tour Guide</td>
+                            <td>Amanda Chen</td>
+                            <td><span class="badge-type">HR Interview</span></td>
+                            <td>11/06/2026<br><span style="font-size:11px; color:var(--text-muted)">2:00 PM</span></td>
+                            <td><span class="badge-status st-scheduled">Scheduled</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>John Martinez</strong></td>
+                            <td>Flight Operations Coordinator</td>
+                            <td>Robert Chen</td>
+                            <td><span class="badge-type">Technical Test</span></td>
+                            <td>13/06/2026<br><span style="font-size:11px; color:var(--text-muted)">9:00 AM</span></td>
+                            <td><span class="badge-status st-scheduled">Scheduled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 2: VACANCIES ================= -->
+        <div id="view-vacancies" class="content-view">
+            <div class="view-header">
+                <div>
+                    <h2>Vacancy Management</h2>
+                    <p style="font-size:12px; color:var(--text-muted)">Manage job openings and postings</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button class="o-btn" onclick="toggleVacancyView('list')"><i class="fa-solid fa-list"></i> List View</button>
+                    <button class="o-btn" onclick="toggleVacancyView('card')"><i class="fa-solid fa-grip"></i> Card View</button>
+                    <button class="o-btn o-btn-primary"><i class="fa-solid fa-plus"></i> Publish New Job</button>
+                </div>
+            </div>
+
+            <!-- Table List View Layout (image_58a406.png) -->
+            <div id="vacancy-list-layout">
+                <table class="o-table">
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Department</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Applicants</th>
+                            <th>Hiring Manager</th>
+                            <th>Posted Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Senior Travel Consultant</strong><br><span style="font-size:11px; color:var(--text-muted)">Full-time</span></td>
+                            <td>Customer Service</td>
+                            <td><i class="fa-solid fa-location-dot"></i> Jakarta</td>
+                            <td><span class="badge-status st-published">Published</span></td>
+                            <td><i class="fa-solid fa-users"></i> 12</td>
+                            <td>Rebecca Tan</td>
+                            <td>15/05/2026</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Digital Marketing Manager</strong><br><span style="font-size:11px; color:var(--text-muted)">Full-time</span></td>
+                            <td>Marketing</td>
+                            <td><i class="fa-solid fa-location-dot"></i> Bali</td>
+                            <td><span class="badge-status st-published">Published</span></td>
+                            <td><i class="fa-solid fa-users"></i> 8</td>
+                            <td>Steven Park</td>
+                            <td>10/05/2026</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tour Guide</strong><br><span style="font-size:11px; color:var(--text-muted)">Full-time</span></td>
+                            <td>Operations</td>
+                            <td><i class="fa-solid fa-location-dot"></i> Yogyakarta</td>
+                            <td><span class="badge-status st-published">Published</span></td>
+                            <td><i class="fa-solid fa-users"></i> 15</td>
+                            <td>Maya Sari</td>
+                            <td>20/05/2026</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flight Operations Coordinator</strong><br><span style="font-size:11px; color:var(--text-muted)">Full-time</span></td>
+                            <td>Operations</td>
+                            <td><i class="fa-solid fa-location-dot"></i> Jakarta</td>
+                            <td><span class="badge-status st-published">Published</span></td>
+                            <td><i class="fa-solid fa-users"></i> 6</td>
+                            <td>Robert Chen</td>
+                            <td>25/05/2026</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Customer Service Representative</strong><br><span style="font-size:11px; color:var(--text-muted)">Full-time</span></td>
+                            <td>Customer Service</td>
+                            <td><i class="fa-solid fa-location-dot"></i> Surabaya</td>
+                            <td><span class="badge-status st-draft">Draft</span></td>
+                            <td><i class="fa-solid fa-users"></i> 0</td>
+                            <td>Linda Wijaya</td>
+                            <td>01/06/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Card Grid View Layout (image_58a3c1.png) -->
+            <div id="vacancy-card-layout" class="vacancy-grid" style="display:none;">
+                <div class="v-card">
+                    <div class="v-card-header">
+                        <div><strong>Senior Travel Consultant</strong><br><span style="font-size:11px; color:var(--text-muted)">Customer Service</span></div>
+                        <span class="badge-status st-published">Published</span>
+                    </div>
+                    <div class="v-card-body">
+                        <div><i class="fa-solid fa-location-dot"></i> Jakarta</div>
+                        <div><i class="fa-solid fa-users"></i> 12 applicants</div>
+                        <div><i class="fa-solid fa-calendar"></i> Posted 15/05/2026</div>
+                        <div style="margin-top:8px;">Hiring Manager: <strong>Rebecca Tan</strong></div>
+                    </div>
+                    <div class="salary-box"><span>Salary Range</span><strong>IDR 8,000,000 - 12,000,000</strong></div>
+                    <div class="v-card-actions"><button>View Details</button><button class="btn-teal">See Candidates</button></div>
+                </div>
+
+                <div class="v-card">
+                    <div class="v-card-header">
+                        <div><strong>Digital Marketing Manager</strong><br><span style="font-size:11px; color:var(--text-muted)">Marketing</span></div>
+                        <span class="badge-status st-published">Published</span>
+                    </div>
+                    <div class="v-card-body">
+                        <div><i class="fa-solid fa-location-dot"></i> Bali</div>
+                        <div><i class="fa-solid fa-users"></i> 8 applicants</div>
+                        <div><i class="fa-solid fa-calendar"></i> Posted 10/05/2026</div>
+                        <div style="margin-top:8px;">Hiring Manager: <strong>Steven Park</strong></div>
+                    </div>
+                    <div class="salary-box"><span>Salary Range</span><strong>IDR 15,000,000 - 20,000,000</strong></div>
+                    <div class="v-card-actions"><button>View Details</button><button class="btn-teal">See Candidates</button></div>
+                </div>
+
+                <div class="v-card">
+                    <div class="v-card-header">
+                        <div><strong>Tour Guide</strong><br><span style="font-size:11px; color:var(--text-muted)">Operations</span></div>
+                        <span class="badge-status st-published">Published</span>
+                    </div>
+                    <div class="v-card-body">
+                        <div><i class="fa-solid fa-location-dot"></i> Yogyakarta</div>
+                        <div><i class="fa-solid fa-users"></i> 15 applicants</div>
+                        <div><i class="fa-solid fa-calendar"></i> Posted 20/05/2026</div>
+                        <div style="margin-top:8px;">Hiring Manager: <strong>Maya Sari</strong></div>
+                    </div>
+                    <div class="salary-box"><span>Salary Range</span><strong>IDR 5,000,000 - 7,000,000</strong></div>
+                    <div class="v-card-actions"><button>View Details</button><button class="btn-teal">See Candidates</button></div>
+                </div>
+
+                <div class="v-card">
+                    <div class="v-card-header">
+                        <div><strong>Flight Operations Coordinator</strong><br><span style="font-size:11px; color:var(--text-muted)">Operations</span></div>
+                        <span class="badge-status st-published">Published</span>
+                    </div>
+                    <div class="v-card-body">
+                        <div><i class="fa-solid fa-location-dot"></i> Jakarta</div>
+                        <div><i class="fa-solid fa-users"></i> 6 applicants</div>
+                        <div><i class="fa-solid fa-calendar"></i> Posted 25/05/2026</div>
+                        <div style="margin-top:8px;">Hiring Manager: <strong>Robert Chen</strong></div>
+                    </div>
+                    <div class="salary-box"><span>Salary Range</span><strong>IDR 9,500,000 - 14,000,000</strong></div>
+                    <div class="v-card-actions"><button>View Details</button><button class="btn-teal">See Candidates</button></div>
+                </div>
+
+                <div class="v-card">
+                    <div class="v-card-header">
+                        <div><strong>Customer Service Representative</strong><br><span style="font-size:11px; color:var(--text-muted)">Customer Service</span></div>
+                        <span class="badge-status st-draft">Draft</span>
+                    </div>
+                    <div class="v-card-body">
+                        <div><i class="fa-solid fa-location-dot"></i> Surabaya</div>
+                        <div><i class="fa-solid fa-users"></i> 0 applicants</div>
+                        <div><i class="fa-solid fa-calendar"></i> Posted 01/06/2026</div>
+                        <div style="margin-top:8px;">Hiring Manager: <strong>Linda Wijaya</strong></div>
+                    </div>
+                    <div class="salary-box"><span>Salary Range</span><strong>IDR 4,500,000 - 6,000,000</strong></div>
+                    <div class="v-card-actions"><button>View Details</button><button class="btn-teal">See Candidates</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 3: PIPELINE (image_589d17.png dengan 9 Tahapan Lengkap) ================= -->
+        <div id="view-pipeline" class="content-view">
+            <div class="view-header">
+                <div><h2>Recruitment Pipeline</h2><p style="font-size:12px; color:var(--text-muted)">Drag and drop candidates between stages</p></div>
+            </div>
+
+            <!-- Meter Top Bar Info -->
+            <div class="pipeline-overview-bar">
+                <div class="bar-item"><h4>1</h4><p>Applied</p></div>
+                <div class="bar-item"><h4>1</h4><p>CV Screening</p></div>
+                <div class="bar-item"><h4>1</h4><p>HR Interview</p></div>
+                <div class="bar-item"><h4>1</h4><p>Technical Test</p></div>
+                <div class="bar-item"><h4>1</h4><p>User Interview</p></div>
+                <div class="bar-item"><h4>1</h4><p>Decision</p></div>
+                <div class="bar-item"><h4>1</h4><p>Offer</p></div>
+                <div class="bar-item"><h4>0</h4><p>Hired</p></div>
+                <div class="bar-item"><h4>0</h4><p>Rejected</p></div>
+            </div>
+
+            <!-- Kanban Columns System -->
+            <div class="pipeline-board">
+                <div class="pipe-column">
+                    <div class="pipe-col-header"><span>Applied</span><span>1</span></div>
+                    <div class="pipe-card">
+                        <h5>Lisa Anderson</h5><p>Digital Marketing Manager</p>
+                        <div class="pipe-info-row"><i class="fa-solid fa-envelope"></i> lisa.a@email.com</div>
+                        <div class="pipe-info-row"><i class="fa-solid fa-phone"></i> +62 818-9999-0000</div>
+                        <div class="pipe-info-row"><i class="fa-solid fa-location-dot"></i> Bali</div>
+                    </div>
+                </div>
+                <div class="pipe-column">
+                    <div class="pipe-col-header"><span>CV Screening</span><span>1</span></div>
+                    <div class="pipe-card">
+                        <h5>Priya Sharma</h5><p>Customer Service Rep.</p>
+                        <div class="pipe-info-row"><i class="fa-solid fa-envelope"></i> priya.s@email.com</div>
+                        <div class="pipe-info-row"><i class="fa-solid fa-phone"></i> +62 816-1111-2222</div>
+                    </div>
+                </div>
+                <div class="pipe-column">
+                    <div class="pipe-col-header"><span>HR Interview</span><span>1</span></div>
+                    <div class="pipe-card">
+                        <h5>Aisha Rahman</h5><p>Tour Guide</p>
+                        <div class="pipe-info-row"><i class="fa-solid fa-calendar"></i> Next: 11/06/2026</div>
+                    </div>
+                </div>
+                <div class="pipe-column">
+                    <div class="pipe-col-header"><span>Technical Test</span><span>1</span></div>
+                    <div class="pipe-card">
+                        <h5>John Martinez</h5><p>Flight Ops Coordinator</p>
+                        <div class="pipe-info-row"><i class="fa-solid fa-calendar"></i> Next: 13/06/2026</div>
+                    </div>
+                </div>
+                <div class="pipe-column">
+                    <div class="pipe-col-header"><span>User Interview</span><span>1</span></div>
+                    <div class="pipe-card">
+                        <h5>Sarah Johnson</h5><p>Senior Travel Consultant</p>
+                    </div>
+                </div>
+                <div class="pipe-column">
+                    <div class="pipe-col-header"><span>Decision</span><span>1</span></div>
+                    <div class="pipe-card">
+                        <h5>David Kim</h5><p>Software Developer</p>
+                    </div>
+                </div>
+                <div class="pipe-column">
+                    <div class="pipe-col-header"><span>Offer</span><span>1</span></div>
+                    <div class="pipe-card">
+                        <h5>Michael Wong</h5><p>Digital Marketing Manager</p>
+                    </div>
+                </div>
+                <div class="pipe-column"><div class="pipe-col-header"><span>Hired</span><span>0</span></div></div>
+                <div class="pipe-column"><div class="pipe-col-header"><span>Rejected</span><span>0</span></div></div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 4: INTERVIEWS (image_589cbe.png) ================= -->
+        <div id="view-interviews" class="content-view">
+            <div class="view-header">
+                <div><h2>Interview Scheduling</h2><p style="font-size:12px; color:var(--text-muted)">4 interviews scheduled</p></div>
+                <button class="o-btn o-btn-primary"><i class="fa-solid fa-plus"></i> Schedule Interview</button>
+            </div>
+
+            <!-- Interview Detail Card 1 -->
+            <div class="int-schedule-card">
+                <div class="int-main-info">
+                    <div class="avatar" style="width:45px; height:45px; font-size:16px;">SJ</div>
+                    <div>
+                        <h3 style="font-size:16px;">Sarah Johnson</h3>
+                        <p style="font-size:12px; color:var(--text-muted)">Senior Travel Consultant</p>
+                    </div>
+                </div>
+                <div class="int-grid-details">
+                    <div class="int-meta-box"><i class="fa-solid fa-calendar"></i><div><span>Date</span><strong>12/06/2026</strong></div></div>
+                    <div class="int-meta-box"><i class="fa-solid fa-clock"></i><div><span>Time</span><strong>10:00 AM</strong></div></div>
+                    <div class="int-meta-box"><i class="fa-solid fa-location-dot"></i><div><span>Location</span><strong>Jakarta Office - Meeting Room A</strong></div></div>
+                    <div class="int-meta-box"><i class="fa-solid fa-user"></i><div><span>Interviewer</span><strong>Rebecca Tan</strong></div></div>
+                </div>
+                <div class="int-actions">
+                    <a href="#"><i class="fa-solid fa-video"></i> Join Meeting</a>
+                    <button class="o-btn" style="padding:4px 10px; font-size:11px;">Reschedule</button>
+                    <button class="o-btn" style="padding:4px 10px; font-size:11px;">Send Reminder</button>
+                </div>
+            </div>
+
+            <!-- Interview Detail Card 2 -->
+            <div class="int-schedule-card">
+                <div class="int-main-info">
+                    <div class="avatar" style="width:45px; height:45px; font-size:16px; background:#CCFBF1; color:#0D9488;">AR</div>
+                    <div>
+                        <h3 style="font-size:16px;">Aisha Rahman</h3>
+                        <p style="font-size:12px; color:var(--text-muted)">Tour Guide</p>
+                    </div>
+                </div>
+                <div class="int-grid-details">
+                    <div class="int-meta-box"><i class="fa-solid fa-calendar"></i><div><span>Date</span><strong>11/06/2026</strong></div></div>
+                    <div class="int-meta-box"><i class="fa-solid fa-clock"></i><div><span>Time</span><strong>02:00 PM</strong></div></div>
+                    <div class="int-meta-box"><i class="fa-solid fa-location-dot"></i><div><span>Location</span><strong>Yogyakarta Branch Office</strong></div></div>
+                    <div class="int-meta-box"><i class="fa-solid fa-user"></i><div><span>Interviewer</span><strong>Amanda Chen</strong></div></div>
+                </div>
+                <div class="int-actions">
+                    <a href="#"><i class="fa-solid fa-video"></i> Join Meeting</a>
+                    <button class="o-btn" style="padding:4px 10px; font-size:11px;">Reschedule</button>
+                    <button class="o-btn" style="padding:4px 10px; font-size:11px;">Send Reminder</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 5: CANDIDATES ================= -->
+        <div id="view-candidates" class="content-view">
+            <div class="view-header">
+                <h2>Registered Candidates Table</h2>
+                <button class="o-btn"><i class="fa-solid fa-download"></i> Export CSV</button>
+            </div>
+            <table class="o-table">
+                <thead>
+                    <tr>
+                        <th>Candidate ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Applied Position</th>
+                        <th>Pipeline Stage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>KND-0021</td><td><strong>Aris Prasetyo</strong></td><td>aris.p@gmail.com</td><td>Software Developer</td><td><span class="o-badge b-success">User Interview</span></td></tr>
+                    <tr><td>KND-0022</td><td><strong>Siti Maesaroh</strong></td><td>siti.mae@yahoo.com</td><td>Customer Support</td><td><span class="o-badge b-warning">Screening CV</span></td></tr>
+                    <tr><td>KND-0023</td><td><strong>Lisa Anderson</strong></td><td>lisa.a@email.com</td><td>Digital Marketing Manager</td><td><span class="o-badge b-success">Applied</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ================= VIEW 6: REPORTS & KPIS ================= -->
+        <div id="view-kpis" class="content-view">
+            <div class="view-header">
+                <h2>Reports & KPI Evaluation</h2>
+            </div>
+            <table class="o-table">
+                <thead>
+                    <tr>
+                        <th>KPI Indikator Utama</th>
+                        <th>Target Bisnis Plan</th>
+                        <th>Status Capaian Realisasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Retensi Karyawan Operasional</td><td>&ge; 80% Bertahan &gt; 2 Tahun</td><td><span class="o-badge b-success">Memenuhi Target</span></td></tr>
+                    <tr><td>Waktu Proses Perekrutan Posisi Baru</td><td>&le; 30 Hari Kerja maksimal</td><td><span class="o-badge b-success">Memenuhi Target</span></td></tr>
+                    <tr><td>Akurasi Susunan Rencana Perjalanan</td><td>&ge; 95% Sesuai Jadwal Operasional</td><td><span class="o-badge b-success">Memenuhi Target</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- SPA NAV ROUTER & CHART LOGIC SCRIPT -->
+    <script>
+        function switchView(viewId) {
+            document.querySelectorAll('.content-view').forEach(v => v.classList.remove('view-active'));
+            document.querySelectorAll('.sidebar-menu li').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById('view-' + viewId).classList.add('view-active');
+            document.getElementById('menu-' + viewId).classList.add('active');
+        }
+
+        function toggleVacancyView(type) {
+            if(type === 'list') {
+                document.getElementById('vacancy-list-layout').style.display = 'block';
+                document.getElementById('vacancy-card-layout').style.display = 'none';
+            } else {
+                document.getElementById('vacancy-list-layout').style.display = 'none';
+                document.getElementById('vacancy-card-layout').style.display = 'grid';
+            }
+        }
+
+        window.onload = function() {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [
+                        { 
+                            label: 'Applicants', 
+                            data: [45, 52, 48, 61, 58, 43], 
+                            borderColor: '#14B8A6', 
+                            backgroundColor: 'transparent', 
+                            tension: 0.4,
+                            pointBackgroundColor: '#FFF'
+                        },
+                        { 
+                            label: 'Positions', 
+                            data: [8, 10, 7, 12, 9, 6], 
+                            borderColor: '#1E293B', 
+                            backgroundColor: 'transparent', 
+                            tension: 0.2,
+                            pointBackgroundColor: '#FFF'
+                        }
+                    ]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { min: 0, max: 80 }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
