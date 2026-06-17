@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Pelatihan - POV HR Staff</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { 
+            --bg-base: #0b0709; --bg-surface: #140d11; --bg-card: #1c1218;
+            --rose-primary: #801b41; --rose-hover: #9e2453; --rose-accent: #e5a9b4; 
+            --text-white: #f7f3f5; --text-muted: #9c8e94;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .nav-link { padding: 12px; color: var(--text-muted); display: block; text-decoration: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+        .nav-link.active, .nav-link:hover { background: var(--rose-primary); color: white; }
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 25px; }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; color: var(--rose-accent); margin-bottom: 6px; font-weight: 500; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 11px; border-radius: 6px; color: white; outline: none; font-size: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .btn-submit-form { background: var(--rose-primary); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="color: var(--rose-accent); margin-bottom: 20px;"><i class="fa-solid fa-graduation-cap"></i> HR Staff Desk</h2>
+        <ul class="nav-menu">
+            <li><span class="nav-link active" id="menu-program" onclick="bukaSubTab('program')"><i class="fa-solid fa-calendar-plus"></i> Susun Program</span></li>
+            <li><span class="nav-link" id="menu-peserta" onclick="bukaSubTab('peserta')"><i class="fa-solid fa-user-tag"></i> Daftar Peserta</span></li>
+            <li><span class="nav-link" id="menu-evaluasi" onclick="bukaSubTab('evaluasi')"><i class="fa-solid fa-star-half-stroke"></i> Evaluasi & Sertifikat</span></li>
+        </ul>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600; margin-top: 50px;">POV: HR Staff</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Operasional Pelatihan Kerja</span>
+        </div>
+
+        <!-- SUB-TAB 1: SUSUN PROGRAM & IDENTIFIKASI KEBUTUHAN MATERIAL -->
+        <div id="tab-program" class="view-panel">
+            <div class="card">
+                <h2>Susun Jadwal, Program & Identifikasi Kebutuhan</h2>
+                <p style="color: #9c8e94; font-size: 14px; margin-bottom: 20px;">Rancang peta kurikulum dan identifikasi gap kompetensi teknologi/pariwisata digital.</p>
+                <form onsubmit="alert('Program & rancangan kebutuhan materi pelatihan berhasil diajukan ke HR Manager!'); event.preventDefault();">
+                    <div class="form-group">
+                        <label>Identifikasi Kebutuhan Kompetensi Divisi</label>
+                        <select class="form-control">
+                            <option>Divisi IT - Pengembangan Fitur Aplikasi & Web Development (Advanced)</option>
+                            <option>Divisi Marketing - Digital Campaign & Analisis Iklan (Intermediate)</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Nama Program Pelatihan</label><input type="text" class="form-control" value="Workshop Praktik Debugging Sistem" required></div>
+                        <div class="form-group"><label>Tanggal Pelaksanaan</label><input type="date" class="form-control" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mengunggah Materi Pelatihan (File Handout PDF/Slide)</label>
+                        <input type="file" class="form-control" style="background:none; padding:5px 0;" required>
+                    </div>
+                    <button type="submit" class="btn-submit-form">Ajukan Jadwal & Program</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SUB-TAB 2: DAFTARKAN PESERTA KARYAWAN -->
+        <div id="tab-peserta" class="view-panel" style="display:none;">
+            <div class="card">
+                <h2>Mendaftarkan Peserta Pelatihan (Karyawan)</h2>
+                <p style="color: #9c8e94; font-size: 14px; margin-bottom: 20px;">Plot nama karyawan internal secara kolektif untuk mengikuti program wajib upskilling.</p>
+                <form onsubmit="alert('Karyawan terpilih berhasil didaftarkan sebagai peserta kelas!'); event.preventDefault();">
+                    <div class="form-group">
+                        <label>Pilih Judul Pelatihan Aktif</label>
+                        <select class="form-control"><option>TRN-2026-001 - Effective Communication</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Nama Karyawan (Lari Lintas Kolom Relasi Database)</label>
+                        <select class="form-control" style="height: 100px;" multiple>
+                            <option selected>Devi Anggraeni N. W. (Divisi IT)</option>
+                            <option>Vanessa Felicia (Divisi Human Resources)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit-form">Daftarkan Peserta Karyawan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SUB-TAB 3: EVALUASI & SERTIFIKAT -->
+        <div id="tab-evaluasi" class="view-panel" style="display:none;">
+            <div class="card">
+                <h2>Mengelola Evaluasi & Menerbitkan Sertifikat</h2>
+                <p style="color: #9c8e94; font-size: 14px; margin-bottom: 20px;">Input nilai kelulusan peserta serta otorisasi penerbitan dokumen sertifikat kompetensi.</p>
+                <form onsubmit="alert('Sertifikat kelulusan kompetensi digital resmi diterbitkan!'); event.preventDefault();">
+                    <div class="form-row">
+                        <div class="form-group"><label>Nama Anggota Karyawan</label><input type="text" class="form-control" value="Devi Anggraeni N. W." disabled></div>
+                        <div class="form-group"><label>Nilai Kelulusan Akhir (%)</label><input type="number" class="form-control" value="90" required></div>
+                    </div>
+                    <button type="submit" class="btn-submit-form" style="background:none; border:1px solid var(--rose-accent); color:var(--rose-accent);"><i class="fa-solid fa-certificate"></i> Terbitkan Sertifikat Pelatihan</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function bukaSubTab(tabName) {
+            document.querySelectorAll(".view-panel").forEach(p => p.style.display = "none");
+            document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+            document.getElementById(`tab-${tabName}`).style.display = "block";
+            document.getElementById(`menu-${tabName}`).classList.add("active");
+        }
+    </script>
+</body>
+</html>

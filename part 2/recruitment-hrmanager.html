@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Recruitment - POV HR Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --bg-base: #0b0709; --bg-surface: #140d11; --rose-primary: #801b41; --rose-accent: #e5a9b4; --text-white: #f7f3f5; --text-muted: #9c8e94; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; display: flex; flex-direction: column; justify-content: space-between; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .nav-link { padding: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+        .nav-link.active, .nav-link:hover { background: var(--rose-primary); color: white; }
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 12px; border-radius: 6px; color: white; margin-top: 5px; margin-bottom: 15px; outline: none; }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left; }
+        .data-table th { padding: 12px; border-bottom: 2px solid #2e1822; color: var(--rose-accent); font-size: 13px; }
+        .data-table td { padding: 12px; border-bottom: 1px solid #2e1822; font-size: 14px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <h2 style="font-size:16px; color:var(--rose-accent); margin-bottom:25px; text-transform:uppercase;">Recruitment</h2>
+            <ul class="nav-menu">
+                <li><span class="nav-link active" id="link-verify" onclick="bukaTab('verify')"><i class="fa-solid fa-clipboard-check"></i> Verifikasi Permohonan</span></li>
+                <li><span class="nav-link" id="link-decision" onclick="bukaTab('decision')"><i class="fa-solid fa-gavel"></i> Keputusan Akhir</span></li>
+                <li><span class="nav-link" id="link-summary" onclick="bukaTab('summary')"><i class="fa-solid fa-square-poll-vertical"></i> Rekap Hasil Seleksi</span></li>
+                <li><span class="nav-link" id="link-offering" onclick="bukaTab('offering')"><i class="fa-solid fa-file-contract"></i> Offering & Kontrak</span></li>
+            </ul>
+        </div>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600;">POV: HR Manager</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Otoritas Keputusan HR Manager</span>
+        </div>
+
+        <div id="panel-verify" class="view-panel">
+            <h2>Verifikasi Permohonan Karyawan Baru</h2>
+            <div class="card" style="margin-top:20px;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Divisi Pengaju</th><th>Jabatan Kebutuhan</th><th>Spesifikasi</th><th>Aksi HR Manager</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Divisi IT</td><td>Senior Back-End Engineer</td><td>Mampu mengoptimasi query database relasional</td><td><button class="btn-home" style="background:#1b4d2e; color:white; border:none;" onclick="alert('Permohonan terverifikasi dan disetujui untuk rilis lowongan publik!')">Verifikasi & Setujui</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="panel-decision" class="view-panel" style="display:none;">
+            <h2>Ketetapan Keputusan Akhir Seleksi</h2>
+            <div class="card" style="margin-top:20px;">
+                <div style="border-left: 4px solid var(--rose-primary); padding-left:15px; margin-bottom:20px;">
+                    <h4>Kandidat Pelamar: Devi Anggraeni N. W.</h4>
+                    <p style="font-size:13px; color:var(--text-muted)">Skor Tes: 92/100 | Komunikasi HR Staff: ⭐⭐⭐⭐⭐ | Hasil Wawancara User: Lulus</p>
+                </div>
+                <button type="button" style="background:var(--rose-primary); color:white; border:none; padding:12px; border-radius:6px; cursor:pointer; font-weight:600;" onclick="alert('Kandidat resmi ditetapkan sebagai DITERIMA (Final Decision).')">Tetapkan Keputusan Akhir: DITERIMA</button>
+            </div>
+        </div>
+
+        <div id="panel-summary" class="view-panel" style="display:none;">
+            <h2>Rekap Hasil Seleksi Global</h2>
+            <div class="card" style="margin-top:20px;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>ID Kandidat</th><th>Nama Pelamar</th><th>Nilai Seleksi</th><th>Status Penyeleksian</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>KND-2026-2473015</td><td>Devi Anggraeni N. W.</td><td>92 (Lulus Valid)</td><td><span style="color:#6bffb8; font-weight:600;">Menunggu Terbit Offering</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="panel-offering" class="view-panel" style="display:none;">
+            <h2>Penerbitan Offering Letter & Pengesahan Kontrak</h2>
+            <div class="card" style="margin-top:20px;">
+                <div class="form-group">
+                    <label>Pilih Kandidat Terpilih</label>
+                    <select class="form-control"><option>Devi Anggraeni N. W. - Posisi Senior Software Engineer</option></select>
+                </div>
+                <button type="button" style="background:var(--rose-primary); color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer;" onclick="alert('Offering Letter resmi diterbitkan elektronik!')">Terbitkan Offering Letter</button>
+                <button type="button" style="background:none; border:1px solid var(--rose-accent); color:var(--rose-accent); padding:10px 20px; border-radius:6px; cursor:pointer; margin-top:10px;" onclick="alert('Kontrak Kerja KTR-2026-7712 resmi disahkan oleh HR Manager.')">Sahkan Kontrak Kerja</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function bukaTab(panelId) {
+            document.querySelectorAll(".view-panel").forEach(p => p.style.display = "none");
+            document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+            if(document.getElementById(`panel-${panelId}`)) document.getElementById(`panel-${panelId}`).style.display = "block";
+            if(document.getElementById(`link-${panelId}`)) document.getElementById(`link-${panelId}`).classList.add("active");
+        }
+    </script>
+</body>
+</html>

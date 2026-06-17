@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendances - POV Manager Divisi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --bg-base: #0b0709; --bg-surface: #140d11; --rose-primary: #801b41; --rose-hover: #9e2453; --rose-accent: #e5a9b4; --text-white: #f7f3f5; --text-muted: #9c8e94; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; }
+        .main-content { flex-grow: 1; padding: 40px; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 25px; }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left; }
+        .data-table th { padding: 12px; border-bottom: 2px solid #2e1822; color: var(--rose-accent); font-size: 13px; }
+        .data-table td { padding: 12px; border-bottom: 1px solid #2e1822; font-size: 14px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+        .btn-action { padding: 6px 14px; border-radius: 4px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="color: var(--rose-accent); margin-bottom: 25px;"><i class="fa-solid fa-clock"></i> Kehadiran</h2>
+        <ul style="list-style: none;">
+            <li style="padding: 12px; background: var(--rose-primary); color: white; border-radius: 8px; font-weight:600;"><i class="fa-solid fa-clipboard-list"></i> Periksa Pengajuan</li>
+        </ul>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600; margin-top: 40px;">POV: Manager Divisi</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Otoritas Manager Divisi</span>
+        </div>
+
+        <div class="card" id="box-approval-izin">
+            <h2>Pemeriksaan Pengajuan Ketidakhadiran Staff</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">Validasi permohonan izin, cuti, atau sakit yang diajukan oleh staff internal divisi Anda.</p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr><th>Nama Karyawan</th><th>Jenis Pengajuan</th><th>Keterangan / Berkas</th><th>Aksi Otoritas</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Devi Anggraeni N. W.</td>
+                        <td><strong style="color:var(--rose-accent)">Sakit</strong></td>
+                        <td><a href="#" style="color:#6bffb8" onclick="alert('Membuka Lampiran Surat Keterangan Dokter...')">surat_dokter.pdf</a></td>
+                        <td>
+                            <button class="btn-action" style="background:#1b4d2e; color:white;" onclick="alert('Pengajuan sakit disetujui manajer.'); document.getElementById('box-approval-izin').innerHTML='<p style=\'color:#6bffb8; font-weight:600;\'>Semua pengajuan telah diproses.</p>'">Setujui</button>
+                            <button class="btn-action" style="background:#4a121a; color:white; margin-left:5px;" onclick="alert('Pengajuan cuti/izin ditolak.'); document.getElementById('box-approval-izin').innerHTML='<p style=\'color:#ff6b6b; font-weight:600;\'>Pengajuan ditolak manajer.</p>'">Tolak</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

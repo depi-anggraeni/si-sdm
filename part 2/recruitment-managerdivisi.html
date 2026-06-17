@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Recruitment - POV Manager Divisi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --bg-base: #0b0709; --bg-surface: #140d11; --rose-primary: #801b41; --rose-accent: #e5a9b4; --text-white: #f7f3f5; --text-muted: #9c8e94; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; display: flex; flex-direction: column; justify-content: space-between; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .nav-link { padding: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+        .nav-link.active, .nav-link:hover { background: var(--rose-primary); color: white; }
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 12px; border-radius: 6px; color: white; margin-top: 5px; margin-bottom: 15px; outline: none; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <h2 style="font-size:16px; color:var(--rose-accent); margin-bottom:25px; text-transform:uppercase;">Recruitment</h2>
+            <ul class="nav-menu">
+                <li><span class="nav-link active" id="link-request" onclick="bukaTab('request')"><i class="fa-solid fa-user-plus"></i> Permintaan Tenaga Baru</span></li>
+                <li><span class="nav-link" id="link-user-interview" onclick="bukaTab('user-interview')"><i class="fa-solid fa-user-check"></i> Wawancara User</span></li>
+            </ul>
+        </div>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600;">POV: Manager Divisi</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Otoritas Manager Divisi</span>
+        </div>
+
+        <div id="panel-request" class="view-panel">
+            <h2>Ajukan Permintaan Tenaga Kerja Baru</h2>
+            <div class="card" style="margin-top:20px;">
+                <form onsubmit="alert('Form permohonan spesifikasi tenaga baru berhasil diteruskan ke HR Manager!'); event.preventDefault(); event.target.reset();">
+                    <div class="form-group"><label>Divisi Pemohon</label><input type="text" class="form-control" value="Divisi IT (Information Technology)" disabled></div>
+                    <div class="form-group"><label>Nama Posisi Jabatan Baru</label><input type="text" class="form-control" placeholder="e.g. Senior Back-End Engineer" required></div>
+                    <div class="form-group"><label>Spesifikasi Pekerjaan (Kualifikasi Teknis)</label><textarea class="form-control" rows="3" placeholder="Menguasai ekosistem microservices pariwisata digital..." required></textarea></div>
+                    <button type="submit" style="background:var(--rose-primary); color:white; border:none; padding:12px 24px; border-radius:6px; cursor:pointer; font-weight:600;">Kirim Form Permohonan</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="panel-user-interview" class="view-panel" style="display:none;">
+            <h2>Wawancara User & Kesesuaian Teknis</h2>
+            <div class="card" style="margin-top:20px;">
+                <form onsubmit="alert('Rekomendasi kelulusan akhir user berhasil dikirim!'); event.preventDefault();">
+                    <div class="form-group"><label>Kandidat Terjadwal</label><input type="text" class="form-control" value="Devi Anggraeni N. W." disabled></div>
+                    <div class="form-group"><label>Penilaian Kesesuaian Teknis Kandidat</label><textarea class="form-control" rows="3" placeholder="Kandidat sangat menguasai normalisasi tabel ERD WanderPath..." required></textarea></div>
+                    <div class="form-group">
+                        <label>Rekomendasi Keputusan Penerimaan</label>
+                        <select class="form-control"><option>Rekomendasi Diterima</option><option>Rekomendasi Ditolak</option></select>
+                    </div>
+                    <button type="submit" style="background:var(--rose-primary); color:white; border:none; padding:12px 24px; border-radius:6px; cursor:pointer; font-weight:600;">Kirim Rekomendasi</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function bukaTab(panelId) {
+            document.querySelectorAll(".view-panel").forEach(p => p.style.display = "none");
+            document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+            if(document.getElementById(`panel-${panelId}`)) document.getElementById(`panel-${panelId}`).style.display = "block";
+            if(document.getElementById(`link-${panelId}`)) document.getElementById(`link-${panelId}`).classList.add("active");
+        }
+    </script>
+</body>
+</html>

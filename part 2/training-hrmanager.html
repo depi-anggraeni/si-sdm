@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Pelatihan - POV HR Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { 
+            --bg-base: #0b0709; --bg-surface: #140d11; --bg-card: #1c1218;
+            --rose-primary: #801b41; --rose-hover: #9e2453; --rose-accent: #e5a9b4; 
+            --text-white: #f7f3f5; --text-muted: #9c8e94;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; }
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 25px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+        .btn-approve { background: var(--rose-primary); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="color: var(--rose-accent); margin-bottom: 20px;"><i class="fa-solid fa-gavel"></i> HR Director</h2>
+        <ul style="list-style: none;">
+            <li style="padding: 12px; background: var(--rose-primary); color: white; border-radius: 8px; font-weight: 600;"><i class="fa-solid fa-chart-pie"></i> Anggaran & Efektivitas</li>
+        </ul>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600; margin-top: 50px;">POV: HR Manager</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Otoritas Program & Keuangan</span>
+        </div>
+
+        <!-- 1. Menyetujui Program & Anggaran Pelatihan (usecasepelatihan.jpg) -->
+        <div class="card" id="box-budget">
+            <h2>Menyetujui Program & Anggaran Pelatihan</h2>
+            <p style="color: #9c8e94; font-size: 14px; margin-bottom: 15px;">Validasi ketersediaan alokasi biaya pengadaan (Komponen Anggaran Pelatihan 30% dari Total Finansial SDM).</p>
+            <div style="background: var(--bg-base); padding: 15px; border-radius: 8px; border: 1px solid #2e1822;">
+                <strong>Usulan Program:</strong> Pelatihan Teknologi Tim IT (Fitur Web/App Debugging)<br>
+                <strong>Diajukan Oleh:</strong> HR Staff<br>
+                <strong>Ajuan Nilai Anggaran:</strong> Rp 45.000.000<br>
+                <button type="button" class="btn-approve" style="margin-top: 15px;" onclick="alert('Anggaran Pelatihan IT Resmi Disetujui!'); document.getElementById('box-budget').innerHTML='<p style=\'color:#6bffb8;\'>Semua rancangan anggaran program berjalan telah disetujui.</p>';">Setujui Program & Anggaran</button>
+            </div>
+        </div>
+
+        <!-- 2. Melihat Laporan Efektivitas Pelatihan Karyawan (usecasepelatihan.jpg) -->
+        <div class="card">
+            <h2>Melihat Laporan Efektivitas Pelatihan Karyawan</h2>
+            <p style="color: #9c8e94; font-size: 14px; margin-bottom: 15px;">Matriks evaluasi peningkatan kualitas indikator performa pasca-pelatihan kerja harian.</p>
+            <div style="border-left: 4px solid var(--rose-primary); padding-left: 15px;">
+                <p><strong>Efektivitas Program Terakhir (Target Capaian KPI ≥85%):</strong></p>
+                <p style="color: #6bffb8; font-size: 22px; font-weight: bold; margin: 5px 0;">88.5% (Sangat Efektif)</p>
+                <small style="color: #9c8e94;">Keterangan: Terjadi penurunan persentase keluhan kendala teknis dari pelanggan pada divisi IT & Customer Support.</small>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

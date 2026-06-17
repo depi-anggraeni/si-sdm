@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Recruitment - POV Kandidat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --bg-base: #0b0709; --bg-surface: #140d11; --bg-card: #1c1218; --rose-primary: #801b41; --rose-accent: #e5a9b4; --text-white: #f7f3f5; --text-muted: #9c8e94; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; display: flex; flex-direction: column; justify-content: space-between; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .nav-link { padding: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 14px; }
+        .nav-link.active, .nav-link:hover { background: var(--rose-primary); color: white; }
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #2e1822; padding-bottom: 15px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 12px; border-radius: 6px; color: white; margin-top: 5px; margin-bottom: 15px; outline: none; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .section-title { color: var(--rose-accent); border-bottom: 1px solid #2e1822; padding-bottom: 5px; margin: 20px 0 10px; font-size: 14px; text-transform: uppercase; font-weight: 600; }
+        .badge { padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .badge-pending { background: rgba(229, 169, 180, 0.15); color: var(--rose-accent); }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <h2 style="font-size:16px; color:var(--rose-accent); margin-bottom:25px; text-transform:uppercase;">Recruitment</h2>
+            <ul class="nav-menu">
+                <li><span class="nav-link active" id="link-vacancies" onclick="bukaTab('vacancies')"><i class="fa-solid fa-magnifying-glass"></i> Cari Lowongan</span></li>
+                <li><span class="nav-link" id="link-profile" onclick="bukaTab('profile')"><i class="fa-solid fa-id-card"></i> Profile Kandidat</span></li>
+                <li><span class="nav-link" id="link-history" onclick="bukaTab('history')"><i class="fa-solid fa-clock-rotate-left"></i> Cek Status Lamaran</span></li>
+                <li><span class="nav-link" id="link-contract" onclick="bukaTab('contract')"><i class="fa-solid fa-file-signature"></i> Penawaran Kontrak</span></li>
+            </ul>
+        </div>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600;">POV: Kandidat</div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-nav">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Dashboard Kandidat</span>
+        </div>
+
+        <div id="panel-vacancies" class="view-panel">
+            <h2>Daftar Lowongan Pekerjaan</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Temukan peluang karir terbaik di PT WanderPath Travel.</p>
+            <div class="form-row">
+                <div class="card">
+                    <h3 style="color: var(--rose-accent);">Senior Software Engineer</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 5px 0 15px;">Full-time • Hybrid</p>
+                    <p style="font-size: 14px; margin-bottom: 20px;">Berpengalaman dalam mengelola arsitektur data, backend Node.js/Go, dan infrastruktur cloud.</p>
+                    <button type="button" style="background: var(--rose-primary); color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer;" onclick="bukaTab('qualification')">Kirim Lamaran <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-qualification" class="view-panel" style="display:none;">
+            <h2>Formulir Kualifikasi Berkas Lamaran</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Posisi: <strong style="color: var(--rose-accent);">Senior Software Engineer</strong></p>
+            <div class="card">
+                <form onsubmit="alert('Sukses mengunggah dokumen lamaran kerja!'); bukaTab('history'); event.preventDefault();">
+                    <div class="form-group">
+                        <label>Unggah berkas CV Terupdate / Portofolio Kerja (PDF)</label>
+                        <input type="file" class="form-control" style="background:none; padding:5px 0;" required>
+                    </div>
+                    <button type="submit" style="background:var(--rose-primary); color:white; border:none; padding:12px 24px; border-radius:6px; cursor:pointer; font-weight:600;">Submit Berkas Lamaran</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="panel-profile" class="view-panel" style="display:none;">
+            <h2>Candidate Profile Management</h2>
+            <div class="card">
+                <div class="section-title">Identitas Utama Kandidat</div>
+                <div class="form-row">
+                    <div class="form-group"><label>ID Kandidat (Primary Key ERD)</label><input type="text" class="form-control" value="KND-2026-2473015" disabled></div>
+                    <div class="form-group"><label>Nama Lengkap</label><input type="text" class="form-control" value="Devi Anggraeni N. W." disabled></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Kontak / No Telp</label><input type="text" class="form-control" value="0812-3456-7890" disabled></div>
+                    <div class="form-group"><label>Alamat Tinggal</label><input type="text" class="form-control" value="Cimahi, West Java" disabled></div>
+                </div>
+
+                <div class="section-title">Riwayat Pendidikan Terakhir</div>
+                <div class="form-row">
+                    <div class="form-group"><label>ID Pendidikan</label><input type="text" class="form-control" value="EDU-2026-9912" disabled></div>
+                    <div class="form-group"><label>Nama Instansi</label><input type="text" class="form-control" value="Universitas Kristen Maranatha" disabled></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Tingkat Pendidikan</label><input type="text" class="form-control" value="S1 - Sistem Informasi" disabled></div>
+                    <div class="form-group"><label>Tahun Lulus</label><input type="text" class="form-control" value="2026" disabled></div>
+                </div>
+
+                <div class="section-title">Pengalaman Kerja Sebelumnya</div>
+                <div class="form-row">
+                    <div class="form-group"><label>ID Pengalaman Kerja</label><input type="text" class="form-control" value="EXP-2026-4011" disabled></div>
+                    <div class="form-group"><label>Nama Perusahaan</label><input type="text" class="form-control" value="PT Inovasi Nusantara Pemuda" disabled></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Posisi Jabatan</label><input type="text" class="form-control" value="Junior Developer" disabled></div>
+                    <div class="form-group"><label>Lama Bekerja</label><input type="text" class="form-control" value="1 Tahun 6 Bulan" disabled></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-history" class="view-panel" style="display:none;">
+            <h2>History Lamaran Kerja & Cek Status</h2>
+            <div class="card" style="margin-top:20px;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #2e1822; color: var(--rose-accent);">
+                            <th style="padding:12px;">ID Lamaran</th><th style="padding:12px;">Posisi Jabatan</th><th style="padding:12px;">Tanggal Apply</th><th style="padding:12px;">Status Lamaran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom:1px solid #2e1822;">
+                            <td style="padding:12px;">LAM-2026-9901</td><td style="padding:12px;">Senior Software Engineer</td><td style="padding:12px;">12 Juni 2026</td><td style="padding:12px;"><span class="badge badge-pending">Wawancara HR Staff</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="panel-contract" class="view-panel" style="display:none;">
+            <h2>Penawaran Kontrak Kerja</h2>
+            <div class="card" style="margin-top:20px;" id="box-kontrak">
+                <h3 style="color:var(--rose-accent);">Offering & Contract Agreement - WanderPath Travel</h3>
+                <p style="margin: 10px 0; font-size:14px;">Berdasarkan evaluasi akhir, perusahaan menawarkan penempatan resmi posisi Senior Software Engineer.</p>
+                <button type="button" style="background:var(--rose-primary); color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer;" onclick="alert('Kontrak disetujui kandidat!'); document.getElementById('box-kontrak').innerHTML='<p style=\'color:#6bffb8;\'>Kontrak Berhasil Disetujui Bersama!</p>';">Setujui Kontrak Kerja</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function bukaTab(panelId) {
+            document.querySelectorAll(".view-panel").forEach(p => p.style.display = "none");
+            document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+            
+            const targetPanel = document.getElementById(`panel-${panelId}`);
+            if(targetPanel) targetPanel.style.display = "block";
+            
+            const targetLink = document.getElementById(`link-${panelId}`);
+            if(targetLink) targetLink.classList.add("active");
+        }
+    </script>
+</body>
+</html>

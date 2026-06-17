@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Pelatihan - WanderPath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { 
+            --bg-base: #0b0709; 
+            --bg-surface: #140d11; 
+            --bg-card: #1c1218;
+            --rose-primary: #801b41; 
+            --rose-hover: #9e2453;
+            --rose-accent: #e5a9b4; 
+            --text-white: #f7f3f5; 
+            --text-muted: #9c8e94;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        
+        /* Sidebar Layout */
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; }
+        .sidebar h2 { font-size: 18px; color: var(--rose-accent); margin-bottom: 30px; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .nav-link { padding: 12px; color: var(--text-muted); display: block; text-decoration: none; border-radius: 8px; cursor: pointer; font-weight: 500; }
+        .nav-link.active, .nav-link:hover { background: var(--rose-primary); color: white; }
+        
+        /* Main Workspace Content */
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .nav-buttons { display: flex; gap: 10px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; }
+        .btn-home:hover { background: var(--bg-surface); border-color: var(--rose-primary); }
+        
+        /* Component Cards & Tables */
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 25px; }
+        .training-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left; }
+        .training-table th { padding: 12px; border-bottom: 2px solid #2e1822; color: var(--rose-accent); font-size: 13px; text-transform: uppercase; }
+        .training-table td { padding: 15px 12px; border-bottom: 1px solid #2e1822; font-size: 14px; }
+        
+        /* Form Controls */
+        .form-group { text-align: left; margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 14px; color: var(--rose-accent); margin-bottom: 8px; font-weight: 500; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 12px; border-radius: 6px; color: white; margin-top: 5px; outline: none; font-size: 14px; }
+        .form-control:focus { border-color: var(--rose-accent); }
+        .btn-submit-form { background: var(--rose-primary); color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; margin-top: 10px; }
+        .btn-submit-form:hover { background: var(--rose-hover); }
+        
+        .badge-status { background: rgba(107, 255, 184, 0.15); color: #6bffb8; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .btn-download { background: none; border: 1px solid var(--rose-accent); color: var(--rose-accent); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s; }
+        .btn-download:hover { background: var(--rose-primary); color: white; border-color: var(--rose-primary); }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGASI SUB-MENU (Sesuai Use Case Diagram Pelatihan) -->
+    <aside class="sidebar">
+        <h2 style="color: var(--rose-accent); margin-bottom: 20px;"><i class="fa-solid fa-book-open"></i> Portal Training</h2>
+        <ul class="nav-menu">
+            <li><span class="nav-link active" id="menu-daftar" onclick="bukaSubTab('daftar')">Daftar & Pengajuan</span></li>
+            <li><span class="nav-link" id="menu-presensi" onclick="bukaSubTab('presensi')">Presensi Pelatihan</span></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <div class="nav-buttons">
+                <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+                <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-table-cells-large"></i> App Launcher</button>
+            </div>
+            <span style="font-weight: 500; color: var(--rose-accent)">Karyawan Internal Staff</span>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-TAB 1: DAFTAR, HISTORI, & PENGANJUAN PELATIHAN -->
+        <!-- ========================================== -->
+        <div id="tab-daftar">
+            <!-- 1. Melihat Daftar Pelatihan Terbuka (KODE LAMA DIPERTAHANKAN) -->
+            <div class="card">
+                <h2>Program Pelatihan Internal (Dibuka)</h2>
+                <p style="color: #9c8e94; font-size: 14px;">Tingkatkan kompetensi Anda dengan mengikuti program pelatihan yang tersedia.</p>
+                
+                <table class="training-table">
+                    <thead>
+                        <tr>
+                            <th>ID TRAINING</th>
+                            <th>NAMA TRAINING</th>
+                            <th>TANGGAL PELAKSANAAN</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TRN-2026-001</td>
+                            <td><strong>Effective Communication</strong><br><small style="color: #9c8e94;">Soft Skills • Online</small></td>
+                            <td>15 Nov 2026 - 16 Nov 2026</td>
+                            <td><button style="background: var(--rose-primary); color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer;" onclick="alert('Berhasil mendaftar program pelatihan ini!')">Ikuti / Enroll</button></td>
+                        </tr>
+                        <tr>
+                            <td>TRN-2026-042</td>
+                            <td><strong>Advanced Data Analysis with Excel</strong><br><small style="color: #9c8e94;">Technical • Hybrid</small></td>
+                            <td>20 Nov 2026 - 22 Nov 2026</td>
+                            <td><button style="background: var(--rose-primary); color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer;" onclick="alert('Berhasil mendaftar program pelatihan ini!')">Ikuti / Enroll</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 2. Mengajukan Pelatihan Mandiri Baru (Sesuai Use Case Mengajukan Ikut Serta Pelatihan) -->
+            <div class="card">
+                <h3><i class="fa-solid fa-graduation-cap"></i> Form Pengajuan Pelatihan Mandiri</h3>
+                <p style="color: #9c8e94; font-size: 13px; margin-bottom: 15px;">Ajukan permohonan sertifikasi luar atau pelatihan eksternal yang mendukung deskripsi kerja divisi Anda.</p>
+                
+                <form onsubmit="handlePengajuanTraining(event)">
+                    <div class="form-group">
+                        <label>Nama Program Pelatihan / Workshop</label>
+                        <input type="text" class="form-control" placeholder="Contoh: Sertifikasi Enterprise Architecture TOGAF" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alasan Strategis Keterkaitan Kompetensi Divisi</label>
+                        <textarea class="form-control" rows="2" placeholder="Tuliskan tujuan peningkatan skill Anda..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-form"><i class="fa-solid fa-paper-plane"></i> Kirim Usulan Pelatihan</button>
+                </form>
+            </div>
+
+            <!-- 3. Daftar Pelatihan yang Telah Diikuti & History Sertifikat (Sesuai Use Case Menerbitkan Sertifikat) -->
+            <div class="card">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Histori Pelatihan Terlaksana & Sertifikat</h3>
+                <p style="color: #9c8e94; font-size: 13px; margin-bottom: 15px;">Daftar kelas kompetensi pariwisata digital WanderPath yang telah Anda selesaikan secara penuh.</p>
+                
+                <table class="training-table">
+                    <thead>
+                        <tr>
+                            <th>ID Modul</th>
+                            <th>Nama Program Kompetensi</th>
+                            <th>Status Kelulusan</th>
+                            <th>Sertifikat Resmi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TRN-2025-088</td>
+                            <td><strong>Travel Management System & Hospitality</strong><br><small style="color: #9c8e94;">Operations • Offline (HQ)</small></td>
+                            <td><span class="badge-status">Lulus Selesai</span></td>
+                            <!-- Detail dokumen sertifikat digital yang bisa diunduh -->
+                            <td><button type="button" class="btn-download" onclick="alert('Mengunduh berkas aset sertifikat kelulusan digital (PDF)...')"><i class="fa-solid fa-file-arrow-down"></i> Unduh Sertifikat</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-TAB 2: PRESENSI PELATIHAN (Sesuai Request Baru & Use Case) -->
+        <!-- ========================================== -->
+        <div id="tab-presensi" style="display: none;">
+            <div class="card">
+                <h2><i class="fa-solid fa-user-check"></i> Lembar Presensi Kehadiran Pelatihan</h2>
+                <p style="color: #9c8e94; font-size: 14px; margin-bottom: 20px;">Isi daftar absensi kehadiran harian saat program kelas pelatihan kompetensi internal sedang berlangsung aktif.</p>
+                
+                <div style="border-left: 4px solid var(--rose-primary); padding-left: 15px; margin-bottom: 25px;">
+                    <p style="font-size: 15px;"><strong>Kelas Aktif Hari Ini:</strong> TRN-2026-001 (Effective Communication)</p>
+                    <p style="color: var(--text-muted); font-size: 13px;">Jadwal Sesi: Sesi Pagi (09:00 - 12:00 WIB)</p>
+                </div>
+
+                <button type="button" class="btn-submit-form" style="width: auto; padding: 14px 35px;" onclick="alert('[PRESENSI SUCCESS] Kehadiran Anda pada sesi program pelatihan hari ini berhasil direkam oleh HR Specialist.')">
+                    <i class="fa-solid fa-fingerprint"></i> Lakukan Presensi Kehadiran Pelatihan
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Logika Pengendali Tab Menu Samping Training Module
+        function bukaSubTab(tabName) {
+            document.getElementById('tab-daftar').style.display = 'none';
+            document.getElementById('tab-presensi').style.display = 'none';
+            
+            if (tabName === 'daftar') {
+                document.getElementById('tab-daftar').style.display = 'block';
+            } else if (tabName === 'presensi') {
+                document.getElementById('tab-presensi').style.display = 'block';
+            }
+            
+            document.querySelectorAll('.sidebar .nav-link').forEach(el => el.classList.remove('active'));
+            document.getElementById(`menu-${tabName}`).classList.add('active');
+        }
+
+        // Penanganan Submit Pengajuan Pelatihan Mandiri
+        function handlePengajuanTraining(event) {
+            event.preventDefault();
+            alert("Sukses! Form usulan keikutsertaan pelatihan mandiri Anda telah diteruskan ke HR Manager untuk divalidasi ketersediaan anggarannya.");
+            event.target.reset(); // Bersihkan form
+        }
+    </script>
+</body>
+</html>

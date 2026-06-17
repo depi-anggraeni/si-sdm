@@ -25,7 +25,6 @@
         .form-group label { display: block; font-size: 13px; color: var(--rose-accent); margin-bottom: 6px; font-weight: 500; }
         .input-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 12px 14px; border-radius: 8px; color: white; outline: none; font-size: 14px; }
         .input-control:focus { border-color: var(--rose-accent); }
-        .input-control:disabled { color: var(--text-muted); opacity: 0.85; cursor: not-allowed; }
         
         .btn-group-kandidat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
         .btn-submit { width: 100%; background: var(--rose-primary); color: white; padding: 13px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; font-size: 14px; display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; }
@@ -37,130 +36,115 @@
 </head>
 <body>
 
+    <!-- CONTAINER CARD LOGIN UTAMA (Sesuai Struktur image_b3b07b.png) -->
     <div class="login-card" id="loginView">
         <div class="login-logo"><i class="fa-solid fa-store"></i></div>
-        <h2 style="margin-bottom: 5px;">Login ke TapToko HRIS</h2>
+        <h2 style="margin-bottom: 5px;">Login ke WanderPath HRIS</h2>
         <p class="section-desc">Sistem Autentikasi Terintegrasi WanderPath</p>
         
         <form id="authForm" onsubmit="prosesLogin(event)">
+            <!-- Dropdown Hak Peran (Role POV) -->
             <div class="form-group">
-                <label>Pilih Tipe Akses Akun</label>
-                <select id="roleSelect" class="input-control" style="cursor: pointer;" onchange="sesuaikanFormUI()">
-                    <option value="Karyawan">Internal Staff (Karyawan)</option>
+                <label>Pilih Akses Hak Peran (Role POV)</label>
+                <select id="roleTypeSelect" class="input-control" style="cursor: pointer;" onchange="sesuaikanTombolDaftarUI()">
                     <option value="Kandidat">Pihak Luar (Kandidat Pelamar)</option>
+                    <option value="Karyawan">Internal Staff (Karyawan Standar)</option>
+                    <option value="HR Staff">Management Staff (HR Staff)</option>
+                    <option value="HR Manager">Management Kepala (HR Manager)</option>
+                    <option value="Manager Divisi">Management Teknis (Manager Divisi)</option>
+                    <option value="Finance Staff">Internal Staff (Finance Staff)</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label>Username / Email</label>
-                <input type="text" id="usernameInput" class="input-control" placeholder="Masukkan username" required>
+                <input type="text" id="usernameInput" class="input-control" placeholder="Masukkan username bebas untuk simulasi" required>
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" id="passwordInput" class="input-control" placeholder="••••••••" required>
+                <input type="password" class="input-control" placeholder="••••••••" required>
             </div>
 
-            <div id="uiKaryawanAction">
-                <div class="btn-group-kandidat">
-                    <button type="submit" class="btn-submit" style="margin-top:0;">Login</button>
-                    <button type="button" class="btn-submit btn-secondary" onclick="bukaHalamanPendaftaran('registerKaryawan')">Daftar Karyawan</button>
-                </div>
-            </div>
-
-            <div id="uiKandidatAction" style="display: none;">
-                <div class="btn-group-kandidat">
-                    <button type="submit" class="btn-submit" style="margin-top:0;">Masuk</button>
-                    <button type="button" class="btn-submit btn-secondary" onclick="bukaHalamanPendaftaran('registerKandidat')">Daftar</button>
-                </div>
+            <!-- Grup Tombol Utama (Diperbaiki agar tombol daftar normal dan bisa diklik) -->
+            <div class="btn-group-kandidat">
+                <button type="submit" class="btn-submit" style="margin-top:0;">Login</button>
+                <button type="button" id="btnRegistrationToggle" class="btn-submit btn-secondary" style="margin-top:0;" onclick="bukaHalamanPendaftaran()">Daftar</button>
             </div>
         </form>
     </div>
 
-    <div class="login-card" id="registerKandidatView" style="display: none;">
+    <!-- UI REGISTER DATA PREVIEW -->
+    <div class="login-card" id="registerView" style="display: none;">
         <div class="login-logo" style="color: var(--rose-primary);"><i class="fa-solid fa-user-pen"></i></div>
-        <h2 style="margin-bottom: 5px;">Registrasi Akun Kandidat</h2>
-        <p class="section-desc">Atribut Pemenuhan Kolom Relasional Entitas Kandidat (ERD)</p>
+        <h2 id="registerTitle">Registrasi Akun Baru</h2>
+        <p class="section-desc">Atribut Pemenuhan Kolom Pendaftaran Sistem (ERD)</p>
         
-        <div class="form-group"><label>Nama Lengkap Kandidat</label><input type="text" class="input-control" value="Devi Anggraeni N. W." disabled></div>
-        <div class="form-group"><label>Alamat Tinggal</label><input type="text" class="input-control" value="Cimahi, Jawa Barat, Indonesia" disabled></div>
-        <div class="form-group"><label>Kontak / No. Telepon</label><input type="text" class="input-control" value="0812XXXXXXXX" disabled></div>
-        <div class="form-group">
-            <label>Jenis Kandidat (Melamar ke Bagian)</label>
-            <select class="input-control" disabled>
-                <option>Divisi IT - Software Developer</option>
-                <option>Divisi Marketing - Digital Marketing Specialist</option>
-                <option>Divisi Operations - Travel Consultant</option>
-            </select>
-        </div>
-        <div class="form-group"><label>Password Akun</label><input type="password" class="input-control" value="kandidatpass123" disabled></div>
-        
-        <button type="button" class="btn-submit" onclick="tutupHalamanPendaftaran()"><i class="fa-solid fa-chevron-left"></i> Kembali ke Login</button>
-    </div>
-
-    <div class="login-card" id="registerKaryawanView" style="display: none;">
-        <div class="login-logo" style="color: var(--rose-primary);"><i class="fa-solid fa-user-tie"></i></div>
-        <h2 style="margin-bottom: 5px;">Registrasi Akun Karyawan</h2>
-        <p class="section-desc">Pencatatan Struktur Keanggotaan Internal Staff Terverifikasi</p>
-        
-        <div class="form-group"><label>Nama Lengkap Karyawan</label><input type="text" class="input-control" value="Vanessa Felicia" disabled></div>
-        <div class="form-group"><label>Alamat Email Kantor</label><input type="email" class="input-control" value="vanessa@wanderpath.com" disabled></div>
-        <div class="form-group"><label>Password Akun Internal</label><input type="password" class="input-control" value="staffsecure456" disabled></div>
-        <div class="form-group">
-            <label>Divisi Organisasi</label>
-            <select class="input-control" disabled>
-                <option>Divisi Human Resources (HR)</option>
-                <option>Divisi IT (Information Technology)</option>
-                <option>Divisi Finance & Accounting</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>Jabatan Perusahaan</label>
-            <select class="input-control" disabled>
-                <option>HR Specialist</option>
-                <option>Software Developer</option>
-                <option>Accountant</option>
-            </select>
+        <div id="registrationFieldsContainer">
+            <!-- Diisi dinamis lewat JS -->
         </div>
         
-        <button type="button" class="btn-submit" onclick="tutupHalamanPendaftaran()"><i class="fa-solid fa-chevron-left"></i> Kembali ke Login</button>
+        <button type="button" class="btn-submit" style="width: 100%;" onclick="tutupHalamanPendaftaran()"><i class="fa-solid fa-chevron-left"></i> Kembali ke Login</button>
     </div>
 
     <script>
-        function sesuaikanFormUI() {
-            const role = document.getElementById("roleSelect").value;
-            if (role === "Kandidat") {
-                document.getElementById("uiKaryawanAction").style.display = "none";
-                document.getElementById("uiKandidatAction").style.display = "block";
+        // Mengubah label teks tombol pendaftaran di sebelah login secara dinamis sesuai dropdown
+        function sesuaikanTombolDaftarUI() {
+            const selectRole = document.getElementById("roleTypeSelect").value;
+            const btnRegis = document.getElementById("btnRegistrationToggle");
+            
+            if (selectRole === "Kandidat") {
+                btnRegis.innerText = "Daftar";
             } else {
-                document.getElementById("uiKaryawanAction").style.display = "block";
-                document.getElementById("uiKandidatAction").style.display = "none";
+                btnRegis.innerText = "Daftar Karyawan";
             }
         }
 
-        function bukaHalamanPendaftaran(viewType) {
+        // Menampilkan pratinjau kolom pendaftaran statis berdasarkan opsi dropdown terpilih saat diklik
+        function bukaHalamanPendaftaran() {
+            const selectRole = document.getElementById("roleTypeSelect").value;
             document.getElementById("loginView").style.display = "none";
-            if (viewType === 'registerKandidat') {
-                document.getElementById("registerKandidatView").style.display = "block";
-            } else if (viewType === 'registerKaryawan') {
-                document.getElementById("registerKaryawanView").style.display = "block";
+            document.getElementById("registerView").style.display = "block";
+            
+            const fieldsBox = document.getElementById("registrationFieldsContainer");
+            const titleBox = document.getElementById("registerTitle");
+            
+            if (selectRole === "Kandidat") {
+                titleBox.innerText = "Registrasi Akun Kandidat";
+                fieldsBox.innerHTML = `
+                    <div class="form-group"><label>Nama Lengkap Kandidat</label><input type="text" class="input-control" value="Devi Anggraeni N. W." disabled></div>
+                    <div class="form-group"><label>Alamat Tinggal</label><input type="text" class="input-control" value="Cimahi, West Java" disabled></div>
+                    <div class="form-group"><label>Kontak / No. Telepon</label><input type="text" class="input-control" value="0812-3456-7890" disabled></div>
+                    <div class="form-group"><label>Jenis Kandidat (Lamar Jabatan)</label><input type="text" class="input-control" value="Divisi IT - Software Developer" disabled></div>
+                    <div class="form-group"><label>Password Akun</label><input type="password" class="input-control" value="••••••••" disabled></div>
+                `;
+            } else {
+                titleBox.innerText = `Registrasi Akun (${selectRole})`;
+                fieldsBox.innerHTML = `
+                    <div class="form-group"><label>Nama Lengkap Anggota Staff</label><input type="text" class="input-control" value="Vanessa Felicia" disabled></div>
+                    <div class="form-group"><label>Alamat Email Kantor</label><input type="email" class="input-control" value="staff@wanderpath.com" disabled></div>
+                    <div class="form-group"><label>Password Akun Internal</label><input type="password" class="input-control" value="••••••••" disabled></div>
+                    <div class="form-group"><label>Hak Peran Divisi Kerja</label><input type="text" class="input-control" value="${selectRole}" disabled></div>
+                `;
             }
         }
 
-        // Kembali mengamankan tampilan form login semula
         function tutupHalamanPendaftaran() {
-            document.getElementById("registerKandidatView").style.display = "none";
-            document.getElementById("registerKaryawanView").style.display = "none";
+            document.getElementById("registerView").style.display = "none";
             document.getElementById("loginView").style.display = "block";
         }
 
+        // Menyimpan status role ke localStorage untuk dioperasikan di launcher utama (index.html)
         function prosesLogin(event) {
             event.preventDefault();
-            const role = document.getElementById("roleSelect").value;
-            // Menyimpan informasi role ke localstorage agar dapat dibaca oleh index.html
-            localStorage.setItem("userRole", role);
-            // Pindah halaman ke Launcher Utama (index.html)
+            const chosenRole = document.getElementById("roleTypeSelect").value;
+            localStorage.setItem("userRole", chosenRole);
             window.location.href = "index.html";
         }
+        
+        // Jalankan penyesuaian teks pertama kali saat halaman dimuat
+        document.addEventListener("DOMContentLoaded", function() {
+            sesuaikanTombolDaftarUI();
+        });
     </script>
 </body>
 </html>

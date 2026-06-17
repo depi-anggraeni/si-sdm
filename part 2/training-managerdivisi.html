@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Pelatihan - POV Manager Divisi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { 
+            --bg-base: #0b0709; --bg-surface: #140d11; --bg-card: #1c1218;
+            --rose-primary: #801b41; --rose-hover: #9e2453; --rose-accent: #e5a9b4; 
+            --text-white: #f7f3f5; --text-muted: #9c8e94;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; display: flex; flex-direction: column; justify-content: space-between; }
+        .sidebar h2 { font-size: 18px; color: var(--rose-accent); margin-bottom: 30px; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .nav-link { padding: 12px; color: var(--text-muted); display: block; text-decoration: none; border-radius: 8px; cursor: pointer; font-weight: 500; }
+        .nav-link.active, .nav-link:hover { background: var(--rose-primary); color: white; }
+        
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; }
+        .btn-home:hover { background: var(--bg-surface); border-color: var(--rose-primary); }
+        
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 25px; }
+        .training-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left; }
+        .training-table th { padding: 12px; border-bottom: 2px solid #2e1822; color: var(--rose-accent); font-size: 13px; text-transform: uppercase; }
+        .training-table td { padding: 15px 12px; border-bottom: 1px solid #2e1822; font-size: 14px; }
+        
+        .form-group { text-align: left; margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 14px; color: var(--rose-accent); margin-bottom: 8px; font-weight: 500; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 12px; border-radius: 6px; color: white; margin-top: 5px; outline: none; font-size: 14px; }
+        .btn-submit-form { background: var(--rose-primary); color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; margin-top: 10px; }
+        .btn-submit-form:hover { background: var(--rose-hover); }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <h2><i class="fa-solid fa-book-open"></i> Portal Training</h2>
+            <ul class="nav-menu">
+                <li><span class="nav-link active" id="menu-management" onclick="bukaSubTab('management')"><i class="fa-solid fa-users-gear"></i> Otoritas Tim</span></li>
+            </ul>
+        </div>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600;">POV: Manager Divisi</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <div class="nav-buttons">
+                <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            </div>
+            <span style="font-weight: 500; color: var(--rose-accent)">Otoritas Kepala Manager Divisi</span>
+        </div>
+
+        <div id="tab-management">
+            <!-- 1. Mengajukan Usulan Pelatihan Tim -->
+            <div class="card">
+                <h2><i class="fa-solid fa-folder-plus"></i> Mengajukan Usulan Pelatihan Tim</h2>
+                <p style="color: #9c8e94; font-size: 14px; margin-bottom: 15px;">Ajukan permohonan program peningkatan skill baru khusus internal team kelompok divisi Anda ke HR Manager.</p>
+                <form onsubmit="alert('Formulir pengajuan usulan pelatihan kelompok tim berhasil dikirim menuju HR Manager!'); event.preventDefault(); event.target.reset();">
+                    <div class="form-group">
+                        <label>Judul Program Usulan Pelatihan</label>
+                        <input type="text" class="form-control" placeholder="Contoh: Pelatihan Analisis Clean Code & Refactoring Java" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Kebutuhan Utama / Keterangan Masalah</label>
+                        <textarea class="form-control" rows="2" placeholder="Mengatasi tingginya kompleksitas fitur aplikasi agar sesuai standarisasi..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-form">Kirim Usulan Pelatihan Tim</button>
+                </form>
+            </div>
+
+            <!-- 2. Mewajibkan Karyawan Ikut Pelatihan yang Disediakan -->
+            <div class="card">
+                <h2><i class="fa-solid fa-user-shield"></i> Mewajibkan Karyawan Ikut Pelatihan</h2>
+                <p style="color: #9c8e94; font-size: 14px; margin-bottom: 20px;">Otoritas komando manajer untuk menetapkan status 'WAJIB' kelas pelatihan aktif bagi bawahan staff tertentu.</p>
+                
+                <table class="training-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Anggota Staff</th>
+                            <th>Program Pelatihan Aktif</th>
+                            <th>Status Keikutsertaan</th>
+                            <th>Aksi Komando Manajer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Devi Anggraeni N. W. (Divisi IT)</td>
+                            <td>TRN-2026-042 - Advanced Data Analysis with Excel</td>
+                            <td><span style="color: var(--rose-accent);" id="status-wajib-1">Pilihan Mandiri (Opsional)</span></td>
+                            <td>
+                                <button type="button" class="btn-submit-form" style="margin-top:0; padding: 6px 12px; font-size: 12px;" onclick="alert('Anggota karyawan berhasil diwajibkan mengikuti pelatihan ini!'); document.getElementById('status-wajib-1').innerText='Wajib Diikuti (Mandatory)'; document.getElementById('status-wajib-1').style.color='#ff6b6b';">Wajibkan Mengikuti</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function bukaSubTab(tabName) {
+            // Dipersiapkan jika ada sub-menu tambahan di masa mendatang
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendances - POV HR Staff</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --bg-base: #0b0709; --bg-surface: #140d11; --rose-primary: #801b41; --rose-hover: #9e2453; --rose-accent: #e5a9b4; --text-white: #f7f3f5; --text-muted: #9c8e94; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; }
+        .main-content { flex-grow: 1; padding: 40px; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 25px; }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left; }
+        .data-table th { padding: 12px; border-bottom: 2px solid #2e1822; color: var(--rose-accent); font-size: 13px; }
+        .data-table td { padding: 12px; border-bottom: 1px solid #2e1822; font-size: 14px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+        .btn-home:hover { background: rgba(128, 27, 65, 0.15); }
+        .badge-status { font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="color: var(--rose-accent); margin-bottom: 25px;"><i class="fa-solid fa-clock"></i> Kehadiran</h2>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+            <li style="padding: 12px; background: var(--rose-primary); color: white; border-radius: 8px; font-weight:600;"><i class="fa-solid fa-list-check"></i> Validasi & Rekap Data</li>
+        </ul>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600; margin-top: 40px;">POV: HR Staff</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Rekapitulasi HR Staff</span>
+        </div>
+
+        <!-- REKAP DATA GLOBAL (Terintegrasi Validasi Dokumen Ketidakhadiran) -->
+        <div class="card">
+            <h2>Rekapitulasi Data Kehadiran Karyawan (Global)</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Sinkronisasi data absensi lapangan berkala bulanan WanderPath Travel.</p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nama Karyawan</th>
+                        <th>Jam Masuk</th>
+                        <th>Jam Keluar</th>
+                        <th>Dokumen Ketidakhadiran</th>
+                        <th>Status Kehadiran</th>
+                        <th>Aksi Operasional HR Staff</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Devi Anggraeni N. W.</td>
+                        <td>--:--:--</td>
+                        <td>--:--:--</td>
+                        <!-- Dokumen ketidakhadiran pelamar yang diunggah -->
+                        <td><a href="#" style="color: var(--rose-accent); font-weight: 500;" onclick="alert('Membuka Lampiran Berkas Dokumen Pendukung: surat_keterangan_dokter.pdf')"><i class="fa-solid fa-file-pdf"></i> surat_dokter.pdf</a></td>
+                        <td><span style="color: var(--rose-accent);" class="badge-status" id="status-1">Menunggu Validasi Dokumen</span></td>
+                        <td>
+                            <!-- Tombol aksi validasi dokumen untuk memperbarui status -->
+                            <button class="btn-home" style="padding:4px 10px; font-size:12px; background: var(--rose-primary); color: white; border: none;" onclick="validasiDokumenKaryawan('status-1', 'Sakit (Terverifikasi)')">Validasi Dokumen</button>
+                            <button class="btn-home" style="padding:4px 10px; font-size:12px; margin-left: 5px;" onclick="alert('Status kehadiran global berhasil diperbarui secara manual.')">Perbarui Status</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Vanessa Felicia</td>
+                        <td>08:12:00</td>
+                        <td>17:00:00</td>
+                        <td><span style="color: var(--text-muted);">Tidak Ada (Hadir WFO)</span></td>
+                        <td><span style="color:#6bffb8;" class="badge-status">Hadir (WFO)</span></td>
+                        <td>
+                            <button class="btn-home" style="padding:4px 10px; font-size:12px; background: var(--bg-base); color: var(--text-muted); border-color: #2e1822;" disabled>No Document</button>
+                            <button class="btn-home" style="padding:4px 10px; font-size:12px; margin-left: 5px;" onclick="alert('Status kehadiran global berhasil diperbarui secara manual.')">Perbarui Status</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Fungsi Validasi Berkas Dokumen Ketidakhadiran (Sakit/Izin/Cuti)
+        function validasiDokumenKaryawan(elementId, statusBaru) {
+            // Membuka simulasi pop-up konfirmasi pengecekan dokumen
+            const konfirmasi = confirm("Apakah Anda sudah memeriksa kelayakan berkas dokumen ketidakhadiran karyawan ini dan menyatakan VALID?");
+            
+            if (konfirmasi) {
+                const statusTxt = document.getElementById(elementId);
+                statusTxt.innerText = statusBaru;
+                statusTxt.style.color = "#6bffb8"; // Mengubah warna teks menjadi hijau sukses setelah tervalidasi
+                alert(`[VALIDATION SUCCESS] Dokumen ketidakhadiran berhasil divalidasi. Status sistem diperbarui menjadi: ${statusBaru}.`);
+            }
+        }
+    </script>
+</body>
+</html>

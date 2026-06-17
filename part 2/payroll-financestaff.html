@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Keuangan Payroll - POV Finance Staff</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { 
+            --bg-base: #0b0709; --bg-surface: #140d11; --bg-card: #1c1218;
+            --rose-primary: #801b41; --rose-hover: #9e2453; --rose-accent: #e5a9b4; 
+            --text-white: #f7f3f5; --text-muted: #9c8e94;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; }
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 24px; border-radius: 12px; margin-bottom: 25px; }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; color: var(--rose-accent); margin-bottom: 6px; font-weight: 500; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 11px; border-radius: 6px; color: white; outline: none; font-size: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .btn-submit-form { background: var(--rose-primary); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; }
+        .btn-submit-form:hover { background: var(--rose-hover); }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 style="color: var(--rose-accent); margin-bottom: 20px;"><i class="fa-solid fa-calculator"></i> Finance Desk</h2>
+        <ul style="list-style: none;">
+            <li style="padding: 12px; background: var(--rose-primary); color: white; border-radius: 8px; font-weight: 600;"><i class="fa-solid fa-file-invoice-dollar"></i> Hitung Gaji Karyawan</li>
+        </ul>
+        <div style="background: #26111a; border: 1px solid var(--rose-primary); padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--rose-accent); font-weight: 600; margin-top: 50px;">POV: Finance Staff</div>
+    </aside>
+
+    <main class="main-content">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Launcher Utama</button>
+            <span>Pengolahan Finansial Bulanan</span>
+        </div>
+
+        <!-- AREA KALKULATOR PAYROLL -->
+        <div class="card">
+            <h2>Kalkulator Payroll Karyawan</h2>
+            <p style="color: #9c8e94; font-size: 14px; margin-bottom: 20px;">Silakan olah komponen finansial karyawan berdasarkan histori berkas absensi bulanan terintegrasi.</p>
+            
+            <form onsubmit="alert('Kalkulasi Gaji Bulanan Berhasil Dihitung!'); event.preventDefault();">
+                <div class="form-group">
+                    <label>Pilih Data Karyawan</label>
+                    <select class="form-control" style="cursor: pointer;" onclick="alert('Sistem otomatis menarik data riwayat log kehadiran kumulatif dan pengajuan lembur dari modul Attendances!')">
+                        <option>Devi Anggraeni N. W. (Divisi IT - Software Developer)</option>
+                        <option>Vanessa Felicia (Divisi Human Resources - HR Specialist)</option>
+                    </select>
+                </div>
+
+                <!-- FORM BARU: JUMLAH KEHADIRAN DAN MEMASUKKAN BONUS -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-calendar-check"></i> Jumlah Kehadiran Karyawan (Hari)</label>
+                        <input type="number" class="form-control" value="22" placeholder="Jumlah hari kerja sebulan" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-gift"></i> Memasukkan Tambahan Bonus Finansial / Performa (Rp)</label>
+                        <input type="text" class="form-control" value="750.000" placeholder="Masukkan nominal bonus" required>
+                    </div>
+                </div>
+
+                <!-- KOMPONEN FINANSIAL LAINNYA (KODE LAMA DIPERTAHANKAN) -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Masukkan Jumlah Tunjangan Jabatan Struktural (Rp)</label>
+                        <input type="text" class="form-control" value="1.500.000">
+                    </div>
+                    <div class="form-group">
+                        <label>Potongan Ketidakhadiran Tanpa Izin / Alpha (Rp)</label>
+                        <input type="text" class="form-control" value="0" placeholder="0 jika hadir penuh">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Potongan Wajib Pajak PPh & Asuransi BPJS (%)</label>
+                    <input type="text" class="form-control" value="5" style="width: 50%;">
+                </div>
+
+                <button type="submit" class="btn-submit-form" style="margin-top: 10px;"><i class="fa-solid fa-coins"></i> Hitung Total Gaji Bersih</button>
+            </form>
+        </div>
+
+        <!-- DISTRIBUSI SLIP GAJI -->
+        <div class="card">
+            <h3><i class="fa-solid fa-share-nodes"></i> Distribusi Log Slip Gaji Masal</h3>
+            <p style="color: #9c8e94; font-size: 13px; margin-bottom: 15px;">Kirim dokumen lembar slip gaji terenkripsi langsung ke dashboard portal internal akun karyawan masing-masing.</p>
+            <button type="button" class="btn-submit-form" style="background: none; border: 1px solid var(--rose-accent); color: var(--rose-accent);" onclick="alert('[DISTRIBUTION SUCCESS] Seluruh dokumen slip gaji elektronik periode berjalan berhasil didistribusikan ke server internal karyawan!')">
+                <i class="fa-solid fa-paper-plane"></i> Distribusikan Slip Gaji Karyawan
+            </button>
+        </div>
+    </main>
+
+</body>
+</html>
