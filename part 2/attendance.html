@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kehadiran & Absensi - WanderPath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { 
+            --bg-base: #0b0709; 
+            --bg-surface: #140d11; 
+            --bg-card: #1c1218;
+            --rose-primary: #801b41; 
+            --rose-hover: #9e2453;
+            --rose-accent: #e5a9b4; 
+            --text-white: #f7f3f5; 
+            --text-muted: #9c8e94; 
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg-base); color: var(--text-white); display: flex; min-height: 100vh; }
+        
+        /* Sidebar Layout */
+        .sidebar { width: 260px; background: var(--bg-surface); padding: 30px 20px; border-right: 1px solid #2e1822; }
+        .sidebar h2 { font-size: 18px; color: var(--rose-accent); margin-bottom: 30px; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .nav-link { padding: 12px; color: var(--text-muted); display: block; text-decoration: none; border-radius: 8px; cursor: pointer; font-weight: 500; }
+        .nav-link.active, .nav-link:hover { background: var(--rose-primary); color: white; }
+        
+        /* Main Workspace Content */
+        .main-content { flex-grow: 1; padding: 40px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .nav-buttons { display: flex; gap: 10px; }
+        .btn-home { background: none; border: 1px solid #2e1822; color: var(--rose-accent); padding: 8px 16px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; }
+        .btn-home:hover { background: var(--bg-surface); border-color: var(--rose-primary); }
+        
+        /* Component Cards */
+        .card { background: var(--bg-surface); border: 1px solid #2e1822; padding: 30px; border-radius: 12px; margin-bottom: 25px; }
+        .form-group { text-align: left; margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 14px; color: var(--rose-accent); margin-bottom: 8px; font-weight: 500; }
+        .form-control { width: 100%; background: var(--bg-base); border: 1px solid #2e1822; padding: 12px; border-radius: 6px; color: white; margin-top: 5px; outline: none; font-size: 14px; }
+        .form-control:focus { border-color: var(--rose-accent); }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .conditional-form-box { background: var(--bg-card); border: 1px dashed #4e2837; padding: 20px; border-radius: 8px; margin-top: 15px; }
+        .btn-submit-form { background: var(--rose-primary); color: white; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; margin-top: 10px; }
+        .btn-submit-form:hover { background: var(--rose-hover); }
+
+        /* Area Absen Datang & Pulang */
+        .absen-btn-group { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+        .btn-absen { background: var(--rose-primary); color: white; border: none; padding: 14px 35px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 15px; transition: 0.2s; opacity: 0.6; cursor: not-allowed; }
+        .btn-absen.pulang { background: none; border: 1px solid var(--rose-primary); color: var(--rose-accent); }
+        
+        .log-absen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 500px; margin: 30px auto 0; }
+        .log-box { background: var(--bg-card); border: 1px solid #2e1822; padding: 15px; border-radius: 8px; text-align: left; }
+        .log-box span { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .log-box strong { font-size: 20px; color: var(--rose-accent); }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGASI SUB-MENU -->
+    <aside class="sidebar">
+        <h2><i class="fa-solid fa-id-card-clip"></i> Portal Attendances</h2>
+        <ul class="nav-menu">
+            <li><span class="nav-link active" id="menu-presensi" onclick="bukaSubTab('presensi')">Presensi Harian</span></li>
+            <li><span class="nav-link" id="menu-ketidakhadiran" onclick="bukaSubTab('ketidakhadiran')">Pengajuan Izin/Cuti/Sakit</span></li>
+            <li><span class="nav-link" id="menu-lembur" onclick="bukaSubTab('lembur')">Pengajuan Lembur</span></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-nav">
+            <div class="nav-buttons">
+                <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+                <button class="btn-home" onclick="window.location.href='index.html'"><i class="fa-solid fa-table-cells-large"></i> App Launcher</button>
+            </div>
+            <span style="font-weight: 500; color: var(--rose-accent)">Karyawan Internal Staff</span>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-TAB 1: PRESENSI HARIAN (DATA DUMMY JAM KERJA) -->
+        <!-- ========================================== -->
+        <div id="tab-presensi">
+            <h2 style="margin-bottom: 20px;">Presensi Harian</h2>
+            <div class="card" style="text-align: center;">
+                <p style="color: var(--text-muted); font-size: 14px;">WAKTU SAAT INI</p>
+                <h1 style="font-size: 48px; color: var(--rose-accent); margin: 15px 0;">14:39:26</h1>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Waktu Indonesia Barat (WIB)</p>
+                
+                <!-- Tombol Dinonaktifkan Karena Sudah Melakukan Absen -->
+                <div class="absen-btn-group">
+                    <button type="button" class="btn-absen" disabled>
+                        <i class="fa-solid fa-circle-check"></i> Sudah Absen Datang
+                    </button>
+                    <button type="button" class="btn-absen pulang" disabled>
+                        <i class="fa-solid fa-circle-check"></i> Sudah Absen Pulang
+                    </button>
+                </div>
+
+                <!-- Menampilkan Data Dummy Jam Kerja Kantoran Langsung (image_eb29c7.png) -->
+                <div class="log-absen-grid">
+                    <div class="log-box" style="border-left: 4px solid var(--rose-primary);">
+                        <span>Jam Masuk (Clock In)</span>
+                        <strong id="waktuMasukTxt">08:00:15 WIB</strong>
+                    </div>
+                    <div class="log-box" style="border-left: 4px solid var(--rose-accent);">
+                        <span>Jam Pulang (Clock Out)</span>
+                        <strong id="waktuPulangTxt">17:02:40 WIB</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-TAB 2: PENGAJUAN IZIN / CUTI / SAKIT -->
+        <!-- ========================================== -->
+        <div id="tab-ketidakhadiran" style="display: none;">
+            <h2 style="margin-bottom: 5px;">Formulir Pengajuan Ketidakhadiran</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Ajukan permohonan ketidakhadiran resmi ke manajer divisi Anda.</p>
+            
+            <div class="card">
+                <form onsubmit="handleFormSubmit(event, 'Ketidakhadiran')">
+                    <div class="form-group">
+                        <label>Pilih Jenis Permohonan</label>
+                        <select id="jenisAbsenSelect" class="form-control" style="cursor: pointer;" onchange="toggleFormKetidakhadiran()">
+                            <option value="Sakit">Sakit (Memerlukan Surat Dokter)</option>
+                            <option value="Izin">Izin (Memerlukan Deskripsi Alasan)</option>
+                            <option value="Cuti">Cuti Tahunan (Memerlukan Rentang Tanggal)</option>
+                        </select>
+                    </div>
+
+                    <div id="box-sakit" class="conditional-form-box">
+                        <div class="form-group">
+                            <label style="color: #ff6b8b;"><i class="fa-solid fa-file-medical"></i> Dokumen Bukti Pendukung (Wajib Surat Keterangan Dokter)</label>
+                            <input type="file" class="form-control" style="background: none; padding: 5px 0;" required>
+                        </div>
+                    </div>
+
+                    <div id="box-izin" class="conditional-form-box" style="display: none;">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-comment-dots"></i> Deskripsi Alasan Singkat Mengajukan Izin</label>
+                            <textarea class="form-control" rows="3" placeholder="Tuliskan keterangan keperluan izin Anda dengan jelas..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div id="box-cuti" class="conditional-form-box" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-calendar-day"></i> Mulai Tanggal</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-calendar-check"></i> Sampai Dengan Tanggal</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-form"><i class="fa-solid fa-paper-plane"></i> Kirim Permohonan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-TAB 3: PENGAJUAN LEMBUR -->
+        <!-- ========================================== -->
+        <div id="tab-lembur" style="display: none;">
+            <h2 style="margin-bottom: 5px;">Formulir Pengajuan Lembur</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Ajukan kompensasi pengerjaan tugas di luar jam operasional formal kantor.</p>
+            
+            <div class="card">
+                <form onsubmit="handleFormSubmit(event, 'Lembur')">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tanggal Pelaksanaan Lembur</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Jumlah Estimasi Waktu Lembur (Jam)</label>
+                            <input type="number" class="form-control" placeholder="Contoh: 3" min="1" max="8" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi Tugas & Target Pekerjaan Lembur</label>
+                        <textarea class="form-control" rows="3" placeholder="Tuliskan modul program atau urusan operasional yang sedang dikerjakan..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit-form"><i class="fa-solid fa-business-time"></i> Ajukan Jadwal Lembur</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Logika Pengendali Perpindahan Sub-Tab Menu Samping
+        function bukaSubTab(tabName) {
+            document.getElementById('tab-presensi').style.display = 'none';
+            document.getElementById('tab-ketidakhadiran').style.display = 'none';
+            document.getElementById('tab-lembur').style.display = 'none';
+            
+            if (tabName === 'presensi') {
+                document.getElementById('tab-presensi').style.display = 'block';
+            } else if (tabName === 'ketidakhadiran') {
+                document.getElementById('tab-ketidakhadiran').style.display = 'block';
+                toggleFormKetidakhadiran();
+            } else if (tabName === 'lembur') {
+                document.getElementById('tab-lembur').style.display = 'block';
+            }
+            
+            document.querySelectorAll('.sidebar .nav-link').forEach(el => el.classList.remove('active'));
+            document.getElementById(`menu-${tabName}`).classList.add('active');
+        }
+
+        // Logika Tampilan Kondisional Form Ketidakhadiran
+        function toggleFormKetidakhadiran() {
+            const kategori = document.getElementById("jenisAbsenSelect").value;
+            
+            document.getElementById("box-sakit").style.display = "none";
+            document.getElementById("box-sakit").querySelectorAll("[required]").forEach(el => el.required = false);
+            
+            document.getElementById("box-izin").style.display = "none";
+            document.getElementById("box-izin").querySelectorAll("[required]").forEach(el => el.required = false);
+            
+            document.getElementById("box-cuti").style.display = "none";
+            document.getElementById("box-cuti").querySelectorAll("[required]").forEach(el => el.required = false);
+            
+            if (kategori === "Sakit") {
+                document.getElementById("box-sakit").style.display = "block";
+                document.getElementById("box-sakit").querySelectorAll("input").forEach(el => el.required = true);
+            } else if (kategori === "Izin") {
+                document.getElementById("box-izin").style.display = "block";
+                document.getElementById("box-izin").querySelectorAll("textarea").forEach(el => el.required = true);
+            } else if (kategori === "Cuti") {
+                document.getElementById("box-cuti").style.display = "block";
+                document.getElementById("box-cuti").querySelectorAll("input").forEach(el => el.required = true);
+            }
+        }
+
+        function handleFormSubmit(event, tipeForm) {
+            event.preventDefault();
+            alert(`Sukses! Formulir Pengajuan ${tipeForm} Anda berhasil dikirim ke manajer divisi untuk diverifikasi.`);
+            bukaSubTab('presensi');
+        }
+    </script>
+</body>
+</html>

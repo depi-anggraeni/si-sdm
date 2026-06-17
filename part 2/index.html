@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderpath Travel - App Launcher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-base: #0b0709; 
+            --bg-surface: #140d11; 
+            --rose-primary: #801b41;
+            --rose-hover: #9e2453; 
+            --rose-accent: #e5a9b4; 
+            --text-white: #f7f3f5; 
+            --text-muted: #9c8e94;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-base); color: var(--text-white); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        
+        .launcher-container { width: 100%; max-width: 900px; padding: 20px; text-align: center; }
+        .launcher-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-top: 35px; }
+        .launcher-grid.flex-center { display: flex; justify-content: center; gap: 25px; }
+
+        .launcher-item { background: var(--bg-surface); border: 1px solid #2e1822; padding: 30px 20px; border-radius: 16px; cursor: pointer; transition: 0.3s; min-width: 180px; }
+        .launcher-item:hover { transform: translateY(-5px); border-color: var(--rose-accent); }
+        .launcher-icon { width: 70px; height: 70px; background: rgba(128, 27, 65, 0.2); border-radius: 20px; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; font-size: 28px; color: var(--rose-accent); }
+        
+        .launcher-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e1822; padding-bottom: 15px; }
+        .btn-back-login { background: none; border: 1px solid #2e1822; color: var(--text-muted); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; }
+        .btn-back-login:hover { color: var(--rose-accent); border-color: var(--rose-accent); }
+    </style>
+</head>
+<body>
+
+    <div class="launcher-container" id="launcherView">
+        <div class="launcher-header">
+            <button class="btn-back-login" onclick="keluarSesi()"><i class="fa-solid fa-arrow-left"></i> Kembali ke Login</button>
+            <span style="font-size: 14px; color: var(--rose-accent);" id="lblUserRole">Role: Staff</span>
+        </div>
+        
+        <h1 style="color: var(--rose-accent); margin-top: 25px;">Wanderpath App Launcher</h1>
+        <p style="color: var(--text-muted); margin-bottom: 10px;">Silakan pilih sistem aplikasi di bawah ini:</p>
+        
+        <div class="launcher-grid" id="mainLauncherGrid">
+            <div class="launcher-item" id="app-recruitment" onclick="bukaModul('recruitment.html', 'Kandidat')">
+                <div class="launcher-icon"><i class="fa-solid fa-user-plus"></i></div>
+                <strong>Recruitment</strong>
+            </div>
+            <div class="launcher-item" id="app-attendance" onclick="bukaModul('attendance.html', 'Karyawan')">
+                <div class="launcher-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+                <strong>Attendances</strong>
+            </div>
+            <div class="launcher-item" id="app-payroll" onclick="bukaModul('payroll.html', 'Karyawan')">
+                <div class="launcher-icon"><i class="fa-solid fa-wallet"></i></div>
+                <strong>Payroll</strong>
+            </div>
+            <div class="launcher-item" id="app-training" onclick="bukaModul('training.html', 'Karyawan')">
+                <div class="launcher-icon"><i class="fa-solid fa-book-open"></i></div>
+                <strong>Training</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mengambil role dari penyimpanan localstorage sesi login
+        let roleTerpilih = localStorage.getItem("userRole") || "Karyawan";
+        
+        // Atur inisialisasi penyaringan visual menu saat halaman dipanggil browser
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("lblUserRole").innerText = "Role Aktif: " + (roleTerpilih === "Karyawan" ? "Internal Staff" : "Kandidat Pelamar");
+            const gridContainer = document.getElementById("mainLauncherGrid");
+            
+            if (roleTerpilih === "Karyawan") {
+                document.getElementById("app-recruitment").style.display = "none";
+                document.getElementById("app-attendance").style.display = "block";
+                document.getElementById("app-payroll").style.display = "block";
+                document.getElementById("app-training").style.display = "block";
+                gridContainer.classList.remove("flex-center"); 
+            } else if (roleTerpilih === "Kandidat") {
+                document.getElementById("app-recruitment").style.display = "block";
+                document.getElementById("app-attendance").style.display = "none";
+                document.getElementById("app-payroll").style.display = "none";
+                document.getElementById("app-training").style.display = "none";
+                gridContainer.classList.add("flex-center"); 
+            }
+        });
+
+        function keluarSesi() {
+            localStorage.removeItem("userRole");
+            window.location.href = "login.html";
+        }
+
+        function bukaModul(namaFile, roleWajib) {
+            if (namaFile === 'recruitment.html' && roleTerpilih !== 'Kandidat') {
+                alert("Akses Ditolak! Menu recruitment hanya boleh diakses oleh Kandidat Luar.");
+                return;
+            }
+            if (namaFile !== 'recruitment.html' && roleTerpilih === 'Kandidat') {
+                alert("Akses Terbatas! Akun Kandidat tidak diizinkan mengakses data internal karyawan.");
+                return;
+            }
+            window.location.href = namaFile;
+        }
+    </script>
+</body>
+</html>
